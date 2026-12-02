@@ -3,6 +3,11 @@
     <div class="modal_wrapper">
       <transition name="modal-fade">
         <div class="q-modal" :style="modalStyle">
+          <transition name="fade">
+            <p v-if="topError" class="q-inline-error q-inline-error--top" role="alert">
+              {{ topError }}
+            </p>
+          </transition>
           <div class="q-modal__header">
             <span class="q-modal__title">Quiz Question</span>
             <button class="q-modal__close" @click="modalStore.closeModal()">
@@ -116,8 +121,73 @@
                 </div>
               </div>
 
+              <!-- NEW STEP: name + email (required). Step indexes below are shifted by +1
+                   (old: q3 = 2, q4 = 3, q5 = 4) -->
               <div
                 v-else-if="phase === 'questions' && stepIdx === 2"
+                key="details"
+                class="q-slide"
+              >
+                <div class="loader-wrapper" v-if="submitting"><Loader /></div>
+                <h2 class="q-title">Where should we send your results?</h2>
+                <p class="q-hint">
+                  Add your name and email so we can save your progress and send
+                  your full breakdown.
+                </p>
+                <div class="q-details">
+                  <div class="q-field">
+                    <label>First Name *</label>
+                    <input
+                      v-model="contact.firstName"
+                      type="text"
+                      placeholder="Jane"
+                      autocomplete="given-name"
+                    />
+                  </div>
+                  <div class="q-field">
+                    <label>Last Name *</label>
+                    <input
+                      v-model="contact.lastName"
+                      type="text"
+                      placeholder="Smith"
+                      autocomplete="family-name"
+                    />
+                  </div>
+                  <div class="q-field">
+                    <label>Email Address *</label>
+                    <input
+                      v-model="contact.email"
+                      type="email"
+                      placeholder="jane@example.com"
+                      autocomplete="email"
+                    />
+                  </div>
+                  <p class="q-hint" style="margin: 0; font-size: 12px">
+                    By continuing you agree to receive your breakdown and
+                    follow-up strategies by email. Unsubscribe anytime.
+                  </p>
+                  <!-- old (inline error, now shown at the top of the modal):
+                  <transition name="fade">
+                    <p v-if="contactError" class="q-inline-error">
+                      {{ contactError }}
+                    </p>
+                  </transition>
+                  -->
+                </div>
+                <div class="q-navigation">
+                  <button class="q-nav-back" @click="back()">← Back</button>
+                  <button
+                    class="q-nav-next q-nav-next--active"
+                    :disabled="submitting"
+                    @click="submitDetails()"
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+
+              <div
+                v-else-if="phase === 'questions' && stepIdx === 3"
                 key="q3"
                 class="q-slide"
               >
@@ -160,7 +230,7 @@
               </div>
 
               <div
-                v-else-if="phase === 'questions' && stepIdx === 3"
+                v-else-if="phase === 'questions' && stepIdx === 4"
                 key="q4"
                 class="q-slide"
               >
@@ -290,7 +360,7 @@
               </div>
 
               <div
-                v-else-if="phase === 'questions' && stepIdx === 4"
+                v-else-if="phase === 'questions' && stepIdx === 5"
                 key="q5"
                 class="q-slide"
               >
@@ -323,6 +393,44 @@
                     class="q-nav-next"
                     :class="{ 'q-nav-next--active': a.q5 !== '' }"
                     :disabled="a.q5 === ''"
+                    @click="next('q5', a.q5)"
+                  >
+                    <!-- old: @click="finishQuiz()" (now called from the new last question) -->
+                    Next →
+                  </button>
+                </div>
+              </div>
+              <!-- NEW QUESTION: current work + income (required, free text) -->
+              <div
+                v-else-if="phase === 'questions' && stepIdx === 6"
+                key="q6"
+                class="q-slide"
+              >
+                <div class="loader-wrapper" v-if="loaderState"><Loader /></div>
+                <h2 class="q-title">{{ QUESTIONS.q6.title }}</h2>
+                <p class="q-hint">
+                  Hint: what you do, whether it's remote, roughly what you make
+                  monthly.
+                </p>
+                <textarea
+                  v-model="a.work"
+                  class="q-textarea"
+                  :maxlength="WORK_MAX"
+                  placeholder="e.g. I'm a nurse, on-site, around $5k/month…"
+                  rows="4"
+                />
+                <div
+                  class="q-char-count"
+                  :class="{ warning: a.work.length > WORK_MAX - 60 }"
+                >
+                  {{ a.work.length }} / {{ WORK_MAX }}
+                </div>
+                <div class="q-navigation" style="margin-top: auto">
+                  <button class="q-nav-back" @click="back()">← Back</button>
+                  <button
+                    class="q-nav-next"
+                    :class="{ 'q-nav-next--active': a.work.trim() !== '' }"
+                    :disabled="a.work.trim() === ''"
                     @click="finishQuiz()"
                   >
                     Next →
@@ -348,7 +456,7 @@
                     class="go-back-btn"
                     @click="
                       phase = 'questions';
-                      stepIdx = 4;
+                      stepIdx = 6;
                       transitionName = 'slide-down';
                     "
                   >
@@ -389,17 +497,38 @@
                     <button class="q-btn-primary" @click="goToCalendlyDirect()">
                       Book My Free Strategy Call →
                     </button>
+                    <!-- old: opened the contact form
                     <button
                       class="q-btn-secondary q-btn-neon"
                       @click="phase = 'contact'"
                     >
                       Not ready yet? Email me the full breakdown first →
                     </button>
+                    -->
+                    <button
+                      class="q-btn-secondary q-btn-neon"
+                      :disabled="requestingBreakdown"
+                      @click="requestBreakdown()"
+                    >
+                      {{
+                        requestingBreakdown
+                          ? "Sending your breakdown…"
+                          : "Not ready yet? Email me the full breakdown first →"
+                      }}
+                    </button>
+                    <!-- old (inline error, now shown at the top of the modal):
+                    <transition name="fade">
+                      <p v-if="breakdownError" class="q-inline-error">
+                        {{ breakdownError }}
+                      </p>
+                    </transition>
+                    -->
                   </div>
                 </div>
               </div>
             </transition>
 
+            <!-- OLD contact page (name/last name/phone/email/consents), no longer used:
             <transition name="fade" mode="out-in">
               <div v-if="phase === 'contact'" key="contact" class="q-slide">
                 <div class="q-results-preview">
@@ -492,6 +621,7 @@
 
               </div>
             </transition>
+            -->
 
             <transition name="fade" mode="out-in">
               <div v-if="phase === 'homerun'" key="homerun" class="q-slide">
@@ -525,7 +655,7 @@
                 <button
                   class="q-nav-back"
                   style="margin-top: auto"
-                  @click="phase = 'contact'"
+                  @click="phase = 'results'"
                 >
                   ← Back
                 </button>
@@ -565,6 +695,7 @@ import {
   onMounted,
   onBeforeUnmount,
   nextTick,
+  watch,
   defineComponent,
   h,
 } from "vue";
@@ -628,7 +759,9 @@ const emit = defineEmits(["update:modelValue"]);
 
 // ─── Config ────────────────────────────────────────────────────────────────
 const CALENDLY_URL = "https://calendly.com/mysty-vis/strategy_session";
-const TOTAL_STEPS = 5;
+// const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 7; // q1, q2, details, q3, q4, q5, q6
+const WORK_MAX = 500;
 const HOMERUN_MAX = 500;
 
 const QUESTIONS = {
@@ -645,6 +778,11 @@ const QUESTIONS = {
   q5: {
     id: 5,
     title: "What's your biggest hesitation about relocating abroad?",
+  },
+  q6: {
+    id: 6,
+    title:
+      "Describe your current work and income situation in a sentence or two.",
   },
 };
 
@@ -713,15 +851,30 @@ const quizSession = useCookie("quiz_session", {
   sameSite: "lax",
 });
 
-const a = ref({ q1: "", q2: "", q3: "", q4: "", q5: "", homerun: "" });
+// const a = ref({ q1: "", q2: "", q3: "", q4: "", q5: "", homerun: "" });
+const a = ref({ q1: "", q2: "", q3: "", q4: "", q5: "", work: "", homerun: "" });
 const contact = ref({ firstName: "", lastName: "", phone: "", email: "" });
-const consent = ref({ email: true, sms: true });
+// const consent = ref({ email: true, sms: true });
+// SMS consent is no longer collected in the quiz (phone is asked in Calendly), so it must not default to true
+const consent = ref({ email: true, sms: false });
 
 const { attribution, syncFbp } = useAttribution();
 const { trackLead, trackSchedule, trackQuizCompleted, trackQuizStart } = useMetaTracking();
 
 const TEST_MODE = ref(false);
 const loadingResults = ref(false);
+const requestingBreakdown = ref(false);
+const breakdownSent = ref(false);
+const earlyAnswersSent = ref(false);
+const breakdownError = ref("");
+
+// single error shown at the top of the modal
+const topError = computed(() => contactError.value || breakdownError.value);
+// clear errors when the user moves to another step / screen
+watch([stepIdx, phase], () => {
+  contactError.value = "";
+  breakdownError.value = "";
+});
 
 const value = ref(1);
 
@@ -771,6 +924,7 @@ const activeCampaignData = computed(() => {
     q3: a.value.q3,
     q4: a.value.q4,
     q5: a.value.q5,
+    workSituation: a.value.work,
     financingFlag: a.value.q4 === "affirm",
 
     utmSource: attr.utm_source,
@@ -829,6 +983,7 @@ function pick(field, value) {
   a.value[field] = value;
 }
 
+/* OLD: every answer was sent to the server right away
 async function next(field, value) {
   if (!value || loaderState.value) return;
 
@@ -853,12 +1008,45 @@ async function next(field, value) {
     }, 180);
   }
 }
+*/
+
+// q1/q2 are NOT sent to the server: they're kept locally and flushed right
+// after the lead is created (details step). From q3 on every answer is sent.
+async function next(field, value) {
+  if (!value || loaderState.value) return;
+
+  const holdLocally = (field === "q1" || field === "q2") && !leadCreated.value;
+
+  if (!TEST_MODE.value) {
+    if (!holdLocally) {
+      try {
+        await updateQuiz(field, value);
+      } catch (err) {
+        console.error("Failed to save quiz answer:", err);
+        return;
+      }
+    }
+
+    if (field === "q1") {
+      trackQuizStart({}).catch(console.error);
+    }
+  }
+
+  transitionName.value = "slide-up";
+
+  if (stepIdx.value < TOTAL_STEPS - 1) {
+    setTimeout(() => {
+      stepIdx.value++;
+    }, 180);
+  }
+}
 
 function back() {
   transitionName.value = "slide-down";
   if (stepIdx.value > 0) stepIdx.value--;
 }
 
+/* OLD: finished the quiz right after q5
 async function finishQuiz() {
   if (!a.value.q5) return;
 
@@ -871,6 +1059,113 @@ async function finishQuiz() {
   }, 5000);
 
   phase.value = "results";
+}
+*/
+
+// Called from the new last question (work + income)
+async function finishQuiz() {
+  if (!a.value.work.trim() || loaderState.value) return;
+
+  loadingResults.value = true;
+
+  await next("q6", a.value.work.trim());
+
+  // Meta "Lead" event fires here only (moved from the old contact form)
+  const mapQ4 = { yes: "A", week: "B", affirm: "C", no: "D" };
+  const q4Code = mapQ4[a.value.q4] || a.value.q4;
+
+  Promise.allSettled([
+    trackLead({
+      q4FinancialReadiness: q4Code,
+      financingFlag: q4Code === "C",
+      email: contact.value.email,
+    }),
+    trackQuizCompleted({
+      q5ConcernCode: a.value.q5,
+      q5ConcernFreetext: a.value.homerun,
+      email: contact.value.email,
+    }),
+    // saves the work/income answer to the CRM note + marks the quiz as complete
+    createLead({ quizCompleted: true }),
+  ]);
+
+  setTimeout(() => {
+    loadingResults.value = false;
+  }, 5000);
+
+  phase.value = "results";
+}
+
+// New "Name + email" step (after q2): creates the contact, then moves on
+async function submitDetails() {
+  contactError.value = "";
+  const { firstName, lastName, email } = contact.value;
+
+  if (!firstName.trim() || !lastName.trim() || !email.trim()) {
+    contactError.value = "Please fill in all fields to continue.";
+    return;
+  }
+  if (!/\S+@\S+\.\S+/.test(email)) {
+    contactError.value = "Please enter a valid email address.";
+    return;
+  }
+
+  submitting.value = true;
+  try {
+    // createLead uses the quiz session id, and no answer has been sent yet
+    if (!quizSession.value) quizSession.value = crypto.randomUUID();
+
+    /* OLD: errors were swallowed and the user went on anyway
+    try { await createLead(); } catch (err) { console.error("Contact creation failed:", err); }
+    */
+    await createLead();
+
+    // now that the lead exists, send the answers collected so far (q1, q2)
+    if (!earlyAnswersSent.value) {
+      for (const field of ["q1", "q2"]) {
+        try {
+          await updateQuiz(field, a.value[field]);
+        } catch (err) {
+          console.error(`Failed to save ${field}:`, err);
+        }
+      }
+      earlyAnswersSent.value = true;
+    }
+  } catch (err) {
+    console.error("Contact creation failed:", err);
+    contactError.value = "Something went wrong. Please try again.";
+    return;
+  } finally {
+    submitting.value = false;
+  }
+
+  transitionName.value = "slide-up";
+  stepIdx.value++;
+}
+
+// "Email me the full breakdown" on the results screen: sends right away, no form
+async function requestBreakdown() {
+  if (requestingBreakdown.value) return;
+
+  // already sent once -> just go on, don't send a second email
+  if (breakdownSent.value) {
+    phase.value = "homerun";
+    return;
+  }
+
+  breakdownError.value = "";
+  requestingBreakdown.value = true;
+  try {
+    isBreakdown.value = true;
+    await createLead({ breakdownRequested: true });
+    breakdownSent.value = true;
+    phase.value = "homerun";
+  } catch (err) {
+    console.error("Breakdown request failed:", err);
+    breakdownError.value = "Something went wrong. Please try again.";
+  } finally {
+    requestingBreakdown.value = false;
+  }
 }
 
 function showAffirm() {
@@ -979,7 +1274,8 @@ async function sendUtm() {
   });
 }
 
-async function createLead() {
+// async function createLead() {
+async function createLead(extra = {}) {
   // if (leadCreated.value) return;
 
   try {
@@ -998,9 +1294,14 @@ async function createLead() {
         quizComment: a.value.homerun,
         consentEmail: consent.value.email,
         consentSms: consent.value.sms,
-        ac: activeCampaignData.value, 
+        ac: activeCampaignData.value,
+        workSituation: a.value.work,
+        ...extra, 
       },
     });
+
+
+    console.log("Lead created:", leadResult);
 
     leadCreated.value = true;
 
@@ -1011,6 +1312,7 @@ async function createLead() {
   }
 }
 
+/* OLD submitContact (contact form is no longer used)
 async function submitContact() {
   contactError.value = "";
   const { firstName, lastName, phone, email } = contact.value;
@@ -1058,6 +1360,7 @@ async function submitContact() {
   }
 
 }
+*/
 
 // ─── Calendly ──────────────────────────────────────────────────────────────
 function loadCalendlyScript() {
@@ -2070,6 +2373,16 @@ const modalStyle = computed(() => ({
   margin: 0;
 }
 
+.q-details {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
 .q-form {
   display: flex;
   flex-direction: column;
@@ -2152,6 +2465,20 @@ const modalStyle = computed(() => ({
   background: rgba(217, 53, 53, 0.07);
   border-radius: 8px;
   border: 1px solid rgba(217, 53, 53, 0.18);
+
+  // pinned to the top of the modal, over the content
+  &--top {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    right: 20px;
+    z-index: 30;
+    color: #b42318;
+    font-weight: 500;
+    background: #fdeceb; // solid, so text underneath doesn't show through
+    border: 1px solid rgba(217, 53, 53, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
 }
 
 .q-textarea {
