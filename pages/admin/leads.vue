@@ -86,7 +86,7 @@
                     :style="{ width: ((lead.answers?.length || 0) / 5 * 100) + '%' }"
                   ></div>
                 </div>
-                <span>{{ lead.answers?.length || 0 }}/5</span>
+                <span>{{ lead.answers?.length || 0 }}/6</span>
               </div>
             </td>
             <td><span class="ad-tag">{{ lead.utmSource || 'direct' }}</span></td>
