@@ -221,7 +221,6 @@ export default defineEventHandler(async (event) => {
     firstName,
     lastName,
     quizComment,
-    // NEW: answer to the last quiz question (current work + income)
     workSituation,
     sessionId,
     timezone,
@@ -234,9 +233,6 @@ export default defineEventHandler(async (event) => {
       statusMessage: "sessionId is required",
     });
   }
-
-  // NEW: one text field holds both free-text answers (no schema change needed).
-  // The client sends both values on every call, so this is always consistent.
   const commentParts = [
     workSituation?.trim() ? `Work & income: ${workSituation.trim()}` : "",
     quizComment?.trim() ? `Homerun: ${quizComment.trim()}` : "",
@@ -244,6 +240,7 @@ export default defineEventHandler(async (event) => {
   const combinedComment = commentParts.join("\n\n");
 
   try {
+    /* 
     let lead = await prisma.lead.findUnique({
       where: { sessionId },
     });
@@ -265,8 +262,6 @@ export default defineEventHandler(async (event) => {
           status: "NEW",
         },
       });
-
-      console.log("New lead created:", lead);
 
       await prisma.leadStatusHistory.create({
         data: {
@@ -293,6 +288,78 @@ export default defineEventHandler(async (event) => {
       lead = await prisma.lead.update({
         where: { id: lead.id },
         data: updateData,
+      });
+    }
+    */
+
+    const email = userEmail?.trim() || null;
+
+    const findExistingLead = async () => {
+      let found = await prisma.lead.findUnique({ where: { sessionId } });
+      if (!found && email) {
+        found = await prisma.lead.findFirst({
+          where: { email: { equals: email, mode: "insensitive" } },
+        });
+      }
+      return found;
+    };
+
+    let lead = await findExistingLead();
+    let created = false;
+
+    if (!lead) {
+      try {
+        lead = await prisma.lead.create({
+          data: {
+            sessionId,
+            firstName: firstName || "UNDEFINED",
+            lastName: lastName || "UNDEFINED",
+            phone: phoneNumber || "UNDEFINED",
+            email,
+            timezone:
+              timezone ||
+              Intl.DateTimeFormat().resolvedOptions().timeZone ||
+              "UTC",
+            quizComment: combinedComment || "UNDEFINED",
+            status: "NEW",
+          },
+        });
+        created = true;
+
+        await prisma.leadStatusHistory.create({
+          data: {
+            leadId: lead.id,
+            status: "NEW",
+            createdBy: "contact_submit",
+          },
+        });
+      } catch (createErr: any) {
+  
+        if (createErr?.code !== "P2002" || created) throw createErr;
+        lead = await findExistingLead();
+        if (!lead) throw createErr;
+      }
+    }
+
+    if (!lead) {
+      throw new Error("Lead could not be created or found");
+    }
+
+    if (!created) {
+      lead = await prisma.lead.update({
+        where: { id: lead.id },
+        data: {
+          firstName: firstName || lead.firstName,
+          lastName: lastName || lead.lastName,
+          phone: phoneNumber || lead.phone,
+          email: email || lead.email,
+          timezone:
+            timezone ||
+            lead.timezone ||
+            Intl.DateTimeFormat().resolvedOptions().timeZone ||
+            "UTC",
+          quizComment: combinedComment || lead.quizComment,
+        },
       });
     }
 
