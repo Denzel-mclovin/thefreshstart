@@ -3,9 +3,7 @@
     <div class="conntainer">
       <div class="options_content">
         <div class="options_content_heading">
-          <h1>THE APPLICATION PITCH</h1>
-
-          <h3>Find Out If You Qualify</h3>
+          <h1>Find Out If You Qualify</h1>
           <p>
             This application maps your work situation, income, and timeline against the strategy you just learned, and we review every one. It takes about four minutes.
           </p>
