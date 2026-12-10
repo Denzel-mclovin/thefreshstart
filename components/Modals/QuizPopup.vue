@@ -162,6 +162,20 @@
                       autocomplete="email"
                     />
                   </div>
+                  <div class="q-field">
+                    <label>Phone Number *</label>
+                    <VueTelInput
+                      v-model="contact.phone"
+                      mode="international"
+                      :autoDefaultCountry="false"
+                      :validCharactersOnly="true"
+                      :inputOptions="{
+                        placeholder: '(555) 000-0000',
+                        autocomplete: 'tel'
+                      }"
+                      @validate="phoneValid = $event.valid"
+                    />
+                  </div>
                   <p class="q-hint" style="margin: 0; font-size: 12px">
                     By continuing you agree to receive your breakdown and
                     follow-up strategies by email. Unsubscribe anytime.
@@ -1099,7 +1113,7 @@ async function finishQuiz() {
 // New "Name + email" step (after q2): creates the contact, then moves on
 async function submitDetails() {
   contactError.value = "";
-  const { firstName, lastName, email } = contact.value;
+  const { firstName, lastName, email, phone } = contact.value;
 
   if (!firstName.trim() || !lastName.trim() || !email.trim()) {
     contactError.value = "Please fill in all fields to continue.";
@@ -1107,6 +1121,10 @@ async function submitDetails() {
   }
   if (!/\S+@\S+\.\S+/.test(email)) {
     contactError.value = "Please enter a valid email address.";
+    return;
+  }
+  if (!phone.trim() || !phoneValid.value) {
+    contactError.value = "Please enter a valid phone number.";
     return;
   }
 
@@ -1296,7 +1314,7 @@ async function createLead(extra = {}) {
         consentSms: consent.value.sms,
         ac: activeCampaignData.value,
         workSituation: a.value.work,
-        ...extra, 
+        ...extra,
       },
     });
 
