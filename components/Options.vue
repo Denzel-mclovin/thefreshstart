@@ -3,12 +3,11 @@
     <div class="conntainer">
       <div class="options_content">
         <div class="options_content_heading">
-          <h1>Find Out If This Is Even An Option For You</h1>
+          <h1>THE APPLICATION PITCH</h1>
 
+          <h3>Find Out If You Qualify</h3>
           <p>
-            This 2-minute quiz maps your salary, remote eligibility, and
-            location against the strategy you just learned so you'll know
-            exactly where you stand before we ever talk.
+            This application maps your work situation, income, and timeline against the strategy you just learned, and we review every one. It takes about four minutes.
           </p>
         </div>
 
@@ -85,7 +84,7 @@
           class="options_content_cta"
           @click="modalStore.showModal('QuizPopup')"
         >
-          <span> See If You Qualify </span>
+          <span>Start My Application</span>
 
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -132,16 +131,12 @@
 
         <div class="options_content_description">
           <p>
-            Answer honestly. You'll get the truth, the pros and the cons. If
-            it's not right for you, you'll know before you ever get on a call.
-            And if it is, we'll show you exactly what the next 90 days could
-            look like.
+            Answer honestly. Vague answers get declined. You'll get the truth, the pros and the cons. If it's not right for you, you'll know before you ever get on a call. And if you qualify, Vito calls you the same day.
+Not everyone qualifies. We speak with a limited number of people each week.
           </p>
 
           <p class="text_decorated">
-            Every month you wait, the gap between staying and relocating gets
-            wider. Your salary stays flat while everything around you gets more
-            expensive.
+            Every month you wait, the gap between staying and relocating gets wider. Your salary stays flat while everything around you gets more expensive.
           </p>
         </div>
       </div>

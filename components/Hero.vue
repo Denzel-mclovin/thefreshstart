@@ -4,23 +4,23 @@
     <div class="container">
        <div class="hero_content">
         <h1 class="hero_content_title">
-          Same Job. Same Salary. But A Life That Finally 
+          Same Job. Same Salary. But A Life That Finally
           <span class="accent_head">
             Gets Ahead.
           </span>
         </h1>
         <p class="hero_content_text">
-          A good salary that's gone by the end of the month, no matter how hard you work. 
-          The way out isn't a new job or a raise  it's keeping your income and lowering 
+          A good salary that's gone by the end of the month, no matter how hard you work.
+          The way out isn't a new job or a raise  it's keeping your income and lowering
           what it costs you to live.
         </p>
-        <button 
+        <button
           class="hero_content_cta"
           @click="modalStore.showModal('QuizPopup')"
         >
-          Take the 2-Minute Quiz
+          Start My Application
         </button>
-        <!-- <button 
+        <!-- <button
           class="hero_content_cta"
           @click="testActiveCampaign"
         >
@@ -29,12 +29,12 @@
         </button> -->
       </div>
 
-  
+
 
     </div>
 
-   
-    
+
+
   </section>
 </template>
 
@@ -154,7 +154,7 @@ onMounted(async () => {
 
       @media screen and (max-width: 450px) {
         @include mixins.caption-font($size: 0.75rem, $color: var(--dark-green));
-        
+
       }
     }
 
