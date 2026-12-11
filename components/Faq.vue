@@ -149,10 +149,6 @@
                   <p>
                     {{ item.a }}
                   </p>
-
-                  <p v-if="item.d">
-                    {{ item.d }}
-                  </p>
                 </div>
               </li>
             </ul>
@@ -262,7 +258,6 @@ const questionData = [
     id: 5,
     q: "How much does this cost?",
     a: "The consulting engagement is $3,000 for the full program. Financing through Affirm is available if you qualify.",
-    d: "(VERIFY before ship: the live page says \"it includes my book, The Pillars of Wisdom.\" The book isn't part of the program, it stays out — a specific promise the program doesn't keep is a trust and compliance problem.)",
   },
   {
     id: 6,
