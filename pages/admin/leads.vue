@@ -17,6 +17,12 @@
             {{ f.label }}
           </button>
         </div>
+        <select v-model="laneFilter" class="ad-input ad-input--select">
+          <option value="all">All results</option>
+          <option v-for="(label, key) in LANE_LABELS" :key="key" :value="key">
+            {{ label }}
+          </option>
+        </select>
         <div class="ad-search">
           <input
             v-model="leadSearch"
@@ -44,6 +50,7 @@
             <th>Email</th>
             <th>Seller</th>
             <th>Status</th>
+            <th>Result</th>
             <th>Progress</th>
             <th>Source</th>
             <th>Content</th>
@@ -59,7 +66,8 @@
             @click="openLead(lead)"
           >
             <td class="ad-table__name">
-              {{ lead.firstName || '—' }} {{ lead.lastName || '' }}
+              {{ lead.firstName === 'UNDEFINED' ? '—' : lead.firstName || '—' }}
+              {{ lead.lastName === 'UNDEFINED' ? '' : lead.lastName || '' }}
             </td>
             <td>{{ lead.phone || '—' }}</td>
             <td>{{ lead.email || '—' }}</td>
@@ -79,14 +87,24 @@
               </span>
             </td>
             <td>
+              <span
+                v-if="lead.lane"
+                class="ad-lane"
+                :class="`ad-lane--${lead.lane}`"
+              >
+                {{ LANE_LABELS[lead.lane] || lead.lane }}
+              </span>
+              <span v-else class="ad-unassigned">—</span>
+            </td>
+            <td>
               <div class="ad-mini-progress">
                 <div class="ad-mini-progress__track">
                   <div
                     class="ad-mini-progress__fill"
-                    :style="{ width: ((lead.answers?.length || 0) / 5 * 100) + '%' }"
+                    :style="{ width: (progressOf(lead).done / progressOf(lead).total * 100) + '%' }"
                   ></div>
                 </div>
-                <span>{{ lead.answers?.length || 0 }}/6</span>
+                <span>{{ progressOf(lead).done }}/{{ progressOf(lead).total }}</span>
               </div>
             </td>
             <td><span class="ad-tag">{{ lead.utmSource || 'direct' }}</span></td>
@@ -111,10 +129,18 @@
             </div>
             <div>
               <h2 class="sd-popup__name">
-                {{ selectedLead.firstName || 'Без имени' }} {{ selectedLead.lastName || '' }}
+                {{ selectedLead.firstName === 'UNDEFINED' ? 'Без имени' : selectedLead.firstName || 'Без имени' }}
+                {{ selectedLead.lastName === 'UNDEFINED' ? '' : selectedLead.lastName || '' }}
               </h2>
               <span class="sd-badge" :class="`sd-badge--${selectedLead.status.toLowerCase()}`">
                 {{ statusLabel(selectedLead.status) }}
+              </span>
+              <span
+                v-if="selectedLead.lane"
+                class="ad-lane ad-lane--inline"
+                :class="`ad-lane--${selectedLead.lane}`"
+              >
+                {{ LANE_LABELS[selectedLead.lane] || selectedLead.lane }}
               </span>
             </div>
           </div>
@@ -131,6 +157,27 @@
             <div class="sd-popup__field">
               <div class="sd-popup__field-label">📅 Registered</div>
               <div class="sd-popup__field-val">{{ formatDate(selectedLead.createdAt) }}</div>
+            </div>
+            <div v-if="selectedLead.completedAt" class="sd-popup__field">
+              <div class="sd-popup__field-label">✅ Last application</div>
+              <div class="sd-popup__field-val">{{ formatDateTime(selectedLead.completedAt) }}</div>
+            </div>
+            <div v-if="selectedLead.quizAttempts > 1" class="sd-popup__field">
+              <div class="sd-popup__field-label">🔁 Applications</div>
+              <div class="sd-popup__field-val">{{ selectedLead.quizAttempts }}</div>
+            </div>
+            <div v-if="selectedLead.timezone" class="sd-popup__field">
+              <div class="sd-popup__field-label">🌍 Timezone</div>
+              <div class="sd-popup__field-val">{{ selectedLead.timezone }}</div>
+            </div>
+            <div v-if="selectedLead.applicationVersion === 2" class="sd-popup__field">
+              <div class="sd-popup__field-label">💬 Calls / texts consent</div>
+              <div class="sd-popup__field-val">
+                {{ selectedLead.consentSms ? 'Yes' : 'No' }}
+                <span v-if="selectedLead.consentSms && selectedLead.consentSmsAt" class="sd-popup__muted">
+                  · {{ formatDateTime(selectedLead.consentSmsAt) }}
+                </span>
+              </div>
             </div>
             <div class="sd-popup__field">
               <div class="sd-popup__field-label">📍 Source</div>
@@ -151,13 +198,15 @@
           </div>
 
           <div class="sd-popup__answers">
-            <h3 class="sd-popup__answers-title">Answers to Quiz</h3>
+            <h3 class="sd-popup__answers-title">
+              {{ selectedLead.applicationVersion === 2 ? 'Application answers' : 'Quiz answers (old format)' }}
+            </h3>
             <div v-if="!selectedLead.answers || selectedLead.answers.length === 0" class="sd-empty">
               <span>❓</span><p>No answers available</p>
             </div>
             <div
               v-else
-              v-for="ans in selectedLead.answers"
+              v-for="ans in sortedAnswers(selectedLead)"
               :key="ans.id"
               class="sd-answer"
             >
@@ -165,7 +214,7 @@
                 <span class="sd-answer__num">{{ ans.questionId }}</span>
                 {{ ans.question }}
               </div>
-              <div class="sd-answer__a">{{ ans.answer }}</div>
+              <div class="sd-answer__a">{{ answerText(ans) }}</div>
             </div>
           </div>
 
@@ -178,9 +227,7 @@
               Missed a call
             </button>
             <p v-if="missedDisabledReason" class="sd-popup__hint">
-              <!-- {{ missedButtonLabel }} -->
               {{ missedDisabledReason }}
-            
             </p>
           </div>
         </div>
@@ -216,7 +263,6 @@
 
 // ── Variables ────────────────────────────────────────────
 
-
 const loading = ref(false)
 const leads = ref([])
 const selectedLead = ref(null)
@@ -227,10 +273,12 @@ const missedError = ref('')
 // ── State ──────────────────────────────────────────────
 const leadSearch = ref('')
 const globalLeadFilter = ref('all')
+const laneFilter = ref('all')
 
 const leadFilters = [
   { val: 'all', label: 'All' },
   { val: 'NEW', label: 'New' },
+  { val: 'LONG_RUNWAY', label: 'Long Runway' },
   { val: 'BOOKED', label: 'Booked' },
   { val: 'CLOSED_WON', label: 'Closed Won' },
   { val: 'NO_SHOW', label: 'No Show' },
@@ -238,14 +286,61 @@ const leadFilters = [
   { val: 'RESCHEDULED', label: 'Rescheduled' },
   { val: 'SHOWED_NO_CLOSE', label: 'Showed No Close' },
   { val: 'UNQUALIFIED_ON_CALL', label: 'Unqualified On Call' },
-  { val: 'DISQUALIFIED_QUIZ', label: 'Disqualified Quiz' },
+  { val: 'DISQUALIFIED_QUIZ', label: 'Disqualified' },
 ]
 
+// ── Application (v2) labels ───────────────────────────
+// keep in sync with server/utils/application.ts
+const LANE_LABELS = {
+  'app-qualified': 'Qualified',
+  'app-long-runway': 'Long runway',
+  'dq-remote': 'DQ · remote',
+  'dq-money': 'DQ · $3,000',
+}
+
+const ANSWER_LABELS = {
+  work_situation: {
+    'remote-employee': 'I work fully remote for a US employer',
+    'self-employed': 'I’m self-employed and can work from anywhere',
+    'location-tied': 'My job is tied to a location, but I could go remote with the right setup',
+    'between-jobs': 'I’m looking for my next career opportunity',
+  },
+  investment: {
+    cash: 'I’d pay it in cash',
+    finance: 'I’d finance it, something like Affirm',
+    'cannot-cover': 'I couldn’t cover it right now',
+    depends: 'Depends what the math shows',
+  },
+  timeline: {
+    'within-30-days': 'Within 30 days',
+    '1-3-months': '1 to 3 months',
+    '3-6-months': '3 to 6 months',
+    'when-numbers-work': 'I’d move as soon as the numbers work',
+    exploring: 'I’m mostly exploring options right now',
+  },
+}
+
+function answerText(ans) {
+  return ANSWER_LABELS[ans.questionKey]?.[ans.answer] || ans.answer
+}
+
+function sortedAnswers(lead) {
+  return [...(lead.answers || [])].sort((a, b) => a.questionId - b.questionId)
+}
+
+// v2: 6 saved answers + the contact step (Q2) = 7 steps. v1: 6 saved answers.
+function progressOf(lead) {
+  const saved = lead.answers?.length || 0
+  if (lead.applicationVersion === 2) {
+    return { done: Math.min(saved + 1, 7), total: 7 }
+  }
+  return { done: Math.min(saved, 6), total: 6 }
+}
+
 function openLead(lead) { selectedLead.value = lead }
-function removeLead(lead) { removeLeadData.value = lead }
-function closeLead() { 
-  selectedLead.value = null,
-  missedConfirm.value = false,
+function closeLead() {
+  selectedLead.value = null
+  missedConfirm.value = false
   missedError.value = ''
 }
 
@@ -256,7 +351,9 @@ function closeMissedConfirm() {
 }
 
 function getInitials(first, last) {
-  return ((first?.[0] || '') + (last?.[0] || '')).toUpperCase() || '?'
+  const f = first && first !== 'UNDEFINED' ? first[0] : ''
+  const l = last && last !== 'UNDEFINED' ? last[0] : ''
+  return (f + l).toUpperCase() || '?'
 }
 
 function formatDateTime(d) {
@@ -302,6 +399,9 @@ const filteredAllLeads = computed(() => {
   if (globalLeadFilter.value !== 'all') {
     list = list.filter(l => l.status === globalLeadFilter.value)
   }
+  if (laneFilter.value !== 'all') {
+    list = list.filter(l => l.lane === laneFilter.value)
+  }
   const q = leadSearch.value.toLowerCase()
   if (q) {
     list = list.filter(l =>
@@ -336,6 +436,7 @@ function formatDate(d) {
 function statusLabel(s) {
   const map = {
     NEW: 'New',
+    LONG_RUNWAY: 'Long Runway',
     BOOKED: 'Booked',
     CLOSED_WON: 'Closed Won',
     NO_SHOW: 'No Show',
@@ -343,7 +444,7 @@ function statusLabel(s) {
     RESCHEDULED: 'Rescheduled',
     SHOWED_NO_CLOSE: 'Showed No Close',
     UNQUALIFIED_ON_CALL: 'Unqualified On Call',
-    DISQUALIFIED_QUIZ: 'Disqualified Quiz',
+    DISQUALIFIED_QUIZ: 'Disqualified',
   }
   return map[s] || s
 }
@@ -365,11 +466,7 @@ const fetchLeads = async () => {
   }
 }
 
-onMounted(async() => {
-  await fetchLeads()
-
-  console.log(leads.value)
-})
+onMounted(fetchLeads)
 
 definePageMeta({
   layout: 'admin',
@@ -1003,5 +1100,76 @@ definePageMeta({
 .sd-spinner--danger {
   border-color: rgba(225, 0, 77, .25);
   border-top-color: #e1004d;
+}
+.ad-input--select {
+  width: auto;
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.ad-badge--new {
+  background: #3b82f61a;
+  color: #2563eb;
+  border: 1px solid #3b82f640;
+}
+
+.ad-badge--long_runway {
+  background: #8b5cf61a;
+  color: #7c3aed;
+  border: 1px solid #8b5cf640;
+}
+
+.ad-badge--disqualified_quiz {
+  background: #ff4d6d1a;
+  color: #e11d48;
+  border: 1px solid #ff4d6d40;
+}
+
+.sd-badge--long_runway {
+  background: #f4f0ff;
+  color: #7c3aed;
+  border: 1px solid #ddd6fe;
+}
+
+.ad-lane {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--inline {
+    margin-left: 8px;
+  }
+
+  &--app-qualified {
+    background: #22c55e1a;
+    color: #15803d;
+    border: 1px solid #22c55e40;
+  }
+
+  &--app-long-runway {
+    background: #8b5cf61a;
+    color: #7c3aed;
+    border: 1px solid #8b5cf640;
+  }
+
+  &--dq-remote,
+  &--dq-money {
+    background: #ff4d6d1a;
+    color: #e11d48;
+    border: 1px solid #ff4d6d40;
+  }
+}
+
+.sd-popup__muted {
+  font-weight: 400;
+  color: #999;
+  font-size: 12px;
+}
+
+.ad-table--full {
+  min-width: 1150px;
 }
 </style>

@@ -12,6 +12,7 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   UTM_CONTENT: "48",
   FB_CLICK_ID: "49",
   FBC: "50",
+  
   FBP: "51",
   REFERRER: "52",
   LANDING_PAGE: "53",
@@ -22,5 +23,11 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   TIMEZONE: "59",
   RESCHEDULE_LINK: "60",
   MISSED_A_CALL: "61",
+  TIMELINE: "62",
+  DECISION_MAKER: "63",
+  WORK_INCOME: "64",
+  FIT_STATEMENT: "65",
+  LANE: "66",
+  SMS_CONSENT: "68",
 
 };

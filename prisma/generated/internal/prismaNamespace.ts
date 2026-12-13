@@ -2239,6 +2239,15 @@ export const LeadScalarFieldEnum = {
   q4FinancialReadiness: 'q4FinancialReadiness',
   q5ConcernCode: 'q5ConcernCode',
   q5ConcernFreetext: 'q5ConcernFreetext',
+  applicationVersion: 'applicationVersion',
+  lane: 'lane',
+  q3Investment: 'q3Investment',
+  q4Timeline: 'q4Timeline',
+  q5DecisionMaker: 'q5DecisionMaker',
+  q6WorkIncome: 'q6WorkIncome',
+  q7FitStatement: 'q7FitStatement',
+  breakdownRequestedAt: 'breakdownRequestedAt',
+  qualifiedNotifiedAt: 'qualifiedNotifiedAt',
   status: 'status',
   firstVisitAt: 'firstVisitAt',
   quizStartedAt: 'quizStartedAt',
@@ -2249,6 +2258,12 @@ export const LeadScalarFieldEnum = {
   callOutcomeAt: 'callOutcomeAt',
   closedAt: 'closedAt',
   refundedAt: 'refundedAt',
+  consentSms: 'consentSms',
+  consentSmsAt: 'consentSmsAt',
+  consentSmsText: 'consentSmsText',
+  consentEmail: 'consentEmail',
+  consentIp: 'consentIp',
+  consentUserAgent: 'consentUserAgent',
   activeCampaignContactId: 'activeCampaignContactId',
   sellerId: 'sellerId',
   assignedAt: 'assignedAt'
@@ -2320,7 +2335,8 @@ export const QuizAnswerScalarFieldEnum = {
   leadId: 'leadId',
   questionId: 'questionId',
   question: 'question',
-  answer: 'answer'
+  answer: 'answer',
+  questionKey: 'questionKey'
 } as const
 
 export type QuizAnswerScalarFieldEnum = (typeof QuizAnswerScalarFieldEnum)[keyof typeof QuizAnswerScalarFieldEnum]

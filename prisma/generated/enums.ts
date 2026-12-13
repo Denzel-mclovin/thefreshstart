@@ -66,7 +66,8 @@ export const LeadStatus = {
   NO_SHOW: 'NO_SHOW',
   SHOWED_NO_CLOSE: 'SHOWED_NO_CLOSE',
   UNQUALIFIED_ON_CALL: 'UNQUALIFIED_ON_CALL',
-  CLOSED_WON: 'CLOSED_WON'
+  CLOSED_WON: 'CLOSED_WON',
+  LONG_RUNWAY: 'LONG_RUNWAY'
 } as const
 
 export type LeadStatus = (typeof LeadStatus)[keyof typeof LeadStatus]

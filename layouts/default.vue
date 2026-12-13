@@ -4,7 +4,7 @@
     
     <main class="">
       <slot />
-    </main>
+    </main> -->
 
     <ModalsModal>
       <template #default="{ openModal, closeModal }">
@@ -14,8 +14,12 @@
           :openModal="openModal"
           :closeModal="closeModal"
         />
+
+
       </template>
     </ModalsModal> -->
+
+    <Maintenance />
 
     <Maintenance />
 
