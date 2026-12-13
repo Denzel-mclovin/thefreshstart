@@ -366,10 +366,15 @@ const TEXT_MAX = 500;
 // Phase 1: one static call promise. Flip to true for the 9am–9pm (lead's
 // timezone) copy swap from the spec (Phase 2 "shift-aware copy").
 const TIME_BASED_COPY = false;
-const TEST_MODE = ref(true);
+const TEST_MODE = ref(false);
 
 const VITO_PHONE_DISPLAY = "+1 307 346 3032";
 const VITO_PHONE_E164 = "+13073463032";
+
+
+
+
+
 
 const INTRO = {
   title: "Fresh Start Qualification Assessment",
