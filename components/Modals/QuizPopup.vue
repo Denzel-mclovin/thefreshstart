@@ -371,11 +371,6 @@ const TEST_MODE = ref(false);
 const VITO_PHONE_DISPLAY = "+1 307 346 3032";
 const VITO_PHONE_E164 = "+13073463032";
 
-
-
-
-
-
 const INTRO = {
   title: "Fresh Start Qualification Assessment",
   body: "We review every application and speak with a limited number of people each week. It takes about two minutes. Answer honestly, vague answers get declined.",
@@ -474,6 +469,16 @@ const QUESTIONS = {
   },
 };
 
+// stable keys, the server maps answers by key (not by question number)
+const QUESTION_KEYS = {
+  q1: "work_situation",
+  q3: "investment",
+  q4: "timeline",
+  q5: "decision_maker",
+  q6: "work_income",
+  q7: "fit_statement",
+};
+
 // text stored next to each answer in /api/quiz
 const QUESTION_TEXT = {
   q1: QUESTIONS.q1.title,
@@ -551,7 +556,6 @@ const activeCampaignData = computed(() => {
     q5: a.value.q5.trim(),
     workSituation: a.value.q6.trim(),
     fitStatement: a.value.q7.trim(),
-    lane: lane.value,
     financingFlag: a.value.q3 === "finance",
 
     utmSource: attr.utm_source,
@@ -651,6 +655,7 @@ async function updateQuiz(key) {
     body: {
       sessionId: quizSession.value,
       questionId: QUESTIONS[key].id,
+      questionKey: QUESTION_KEYS[key],
       question: QUESTION_TEXT[key],
       answer: answerFor(key),
       attribution: attribution.value,
@@ -680,11 +685,16 @@ async function createLead(extra = {}) {
       quizComment: a.value.q7.trim(),
       consentEmail: true,
       consentSms: consent.value.sms,
+      consentSmsText: TCPA_TEXT,
+      attribution: attribution.value,
       ac: activeCampaignData.value,
       workSituation: a.value.q6.trim(),
       ...extra,
     },
   });
+
+  // the server is the source of truth for the session (repeat application by the same email)
+  if (leadResult?.sessionId) quizSession.value = leadResult.sessionId;
 
   leadCreated.value = true;
   return leadResult;
@@ -711,10 +721,6 @@ async function submitContact() {
   }
   if (!consent.value.sms) {
     errorMsg.value = "Please agree to receive calls and texts to continue.";
-    return;
-  }
-  if (!phone.trim() || !phoneValid.value) {
-    contactError.value = "Please enter a valid phone number.";
     return;
   }
 
