@@ -1,6 +1,6 @@
 <template>
   <div class="layout">
-    <!-- <Header />
+    <Header />
     
     <main class="">
       <slot />
@@ -15,9 +15,9 @@
           :closeModal="closeModal"
         />
       </template>
-    </ModalsModal> -->
+    </ModalsModal>
 
-    <Maintenance />
+    <!-- <Maintenance /> -->
 
     <Footer />
   </div>
