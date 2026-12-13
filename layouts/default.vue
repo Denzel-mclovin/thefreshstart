@@ -1,7 +1,7 @@
 <template>
   <div class="layout">
     <!-- <Header />
-    
+
     <main class="">
       <slot />
     </main> -->
@@ -17,9 +17,7 @@
 
 
       </template>
-    </ModalsModal> -->
-
-    <Maintenance />
+    </ModalsModal>
 
     <Maintenance />
 

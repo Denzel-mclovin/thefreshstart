@@ -1,3 +1,4 @@
+import nuxtConfig from "~/nuxt.config";
 import { OPTION_LABELS } from "../application";
 
 // .env:
@@ -12,8 +13,9 @@ function escapeHtml(value: unknown) {
 }
 
 export async function sendTelegramMessage(text: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatIds = (process.env.TELEGRAM_CHAT_IDS || "")
+  const config = useRuntimeConfig();
+  const token = config.tgBotToken;
+  const chatIds = (config.tgChatId || "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

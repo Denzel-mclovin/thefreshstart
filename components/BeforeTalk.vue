@@ -8,10 +8,22 @@
       <div class="before-talk__grid">
         <article class="card">
           <span class="card__number">1</span>
-          <h3 class="card__title">Add the call to your calendar now so it doesn't slip.</h3>
+
+          <div class="card__text">
+            The calendar invite comes from an address Gmail hasn't seen before, so it'll show "unknown sender" at the top. That's us. When it arrives, open it and press "I know this sender," then accept the invite. That's what puts the call on your calendar and makes sure the reminders actually reach you.
+          </div>
+
+          <div class="card__image">
+            <NuxtImg src="/img/confirmation-page.png" alt="Calendar invite example" width="400" height="300" />
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="card__number">2</span>
+          <p class="card__text">Save Vito's contact so his call shows up as a name instead of a stranger's number.</p>
 
           <div class="card__buttons">
-            <a class="calendar-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <a class="calendar-btn" href="/vito.vcf" target="_blank" rel="noopener noreferrer">
               <svg
                 class="calendar-btn__icon calendar-btn__icon--google"
                 width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -26,7 +38,7 @@
               <span>Google</span>
             </a>
 
-            <a class="calendar-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <a class="calendar-btn" href="/vito.vcf" target="_blank" rel="noopener noreferrer">
               <svg
                 class="calendar-btn__icon"
                 width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -40,7 +52,7 @@
               <span>Apple</span>
             </a>
 
-            <a class="calendar-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <a class="calendar-btn" href="/vito.vcf" target="_blank" rel="noopener noreferrer">
               <svg
                 class="calendar-btn__icon calendar-btn__icon--outlook"
                 width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -57,12 +69,10 @@
           </div>
         </article>
 
-        <article class="card">
-          <span class="card__number">2</span>
+        <article class="card card--full">
           <h3 class="card__title">Write down your three real hesitations.</h3>
           <p class="card__text">
-            Not logistics you could Google, but the things actually holding you back.
-            Bring them, and we'll work through them together.
+            Before the call, write down your three real hesitations. Not the logistics you could Google. The real ones, the ones you'd rather not say out loud. Put the hardest one first. We go through them in order, and Vito will tell you straight which are real problems and which are noise.
           </p>
         </article>
       </div>
@@ -113,6 +123,14 @@
   border: 1px solid var(--gray-2);
   border-radius: var(--radius-medium);
 
+  &--full {
+    grid-column: span 2;
+
+    @media screen and (max-width: 768px) {
+      grid-column: span 1;
+    }
+  }
+
   &__number {
     @include mixins.fz-h6(var(--font-aeonik, sans-serif), 16px, var(--dark-green));
     display: flex;
@@ -140,7 +158,27 @@
   &__buttons {
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
+    align-items: center;
     gap: 8px;
+
+    a {
+      flex: 1 1 auto;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    // max-width: 400px;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: var(--radius-small);
+    align-self: center;
+
+    img {
+      width: 100%;
+      object-fit: contain;
+    }
   }
 }
 
