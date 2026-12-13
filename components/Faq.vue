@@ -12,8 +12,7 @@
             <div class="unique_question_head">
               <h3 class="unique_question_title">Still have a question?</h3>
               <p class="unique_question_text">
-                Can’t find the answer to your question? Send us an email and
-                we’ll back to you as soon as possible!
+                Can't find the answer to your question? Send us an email and we'll get back to you as soon as possible!
               </p>
             </div>
 
@@ -154,7 +153,7 @@
               </li>
             </ul>
 
-            
+
           </div>
         </div>
         <div class="faq_cta_wrapper">
@@ -162,7 +161,7 @@
               class="faq_cta"
               @click="modalStore.showModal('QuizPopup')"
             >
-              <span> See If You Qualify </span>
+              <span>Start My Application</span>
 
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -258,7 +257,7 @@ const questionData = [
   {
     id: 5,
     q: "How much does this cost?",
-    a: "The consulting engagement is $3,000 for the full program, and it includes my book, The Pillars of Wisdom. Financing through Affirm is available if you qualify.",
+    a: "The consulting engagement is $3,000 for the full program. Financing through Affirm is available if you qualify.",
   },
   {
     id: 6,

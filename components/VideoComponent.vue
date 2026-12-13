@@ -51,9 +51,9 @@
               </clipPath>
             </defs>
           </svg>
-          <span> 
+          <span>
              Built on a proven relocation framework.
-          
+
           </span>
         </div>
         <div class="video_options_divider"></div>
@@ -85,7 +85,7 @@
               </clipPath>
             </defs>
           </svg>
-          <span> ~8-minute watch </span>
+          <span> ~5-minute watch </span>
         </div>
         <div class="video_options_divider"></div>
         <div class="video_options_item">
@@ -208,7 +208,7 @@
       </div>
   </section>
 
-  
+
   </section>
 </template>
 

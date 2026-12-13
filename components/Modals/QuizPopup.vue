@@ -708,6 +708,10 @@ async function submitContact() {
     errorMsg.value = "Please agree to receive calls and texts to continue.";
     return;
   }
+  if (!phone.trim() || !phoneValid.value) {
+    contactError.value = "Please enter a valid phone number.";
+    return;
+  }
 
   busy.value = true;
   try {
