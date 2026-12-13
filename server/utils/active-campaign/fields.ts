@@ -12,6 +12,7 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   UTM_CONTENT: "48",
   FB_CLICK_ID: "49",
   FBC: "50",
+  
   FBP: "51",
   REFERRER: "52",
   LANDING_PAGE: "53",
@@ -27,6 +28,6 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   WORK_INCOME: "64",
   FIT_STATEMENT: "65",
   LANE: "66",
-  SMS_CONSENT: "67",
+  SMS_CONSENT: "68",
 
 };

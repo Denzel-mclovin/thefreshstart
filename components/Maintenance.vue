@@ -1,5 +1,5 @@
 <template>
-  <main class="maintenance">
+  <main class="maintenance" :style="{ zIndex }">
     <div class="maintenance__card">
       <p class="maintenance__brand">Fresh Start</p>
 
@@ -41,11 +41,35 @@
       <p v-if="email" class="maintenance__contact">
         Need help now? <a :href="`mailto:${email}`">{{ email }}</a>
       </p>
+
+      <button class="ghost_button" @click="openApplication">
+        Open Application
+      </button>
     </div>
   </main>
 </template>
 
 <script setup>
+// STORES --------------------------
+import { useModalStore } from "../stores/modal";
+
+
+// DEFINE STORE --------------------------
+const modalStore = useModalStore();
+
+
+
+const zIndex = ref(9999);
+
+function openApplication() {
+  modalStore.showModal("QuizPopup");
+}
+
+modalStore.$onAction(({ name, after }) => {
+  if (name === "showModal") after(() => (zIndex.value = -1));
+  if (name === "closeModal") after(() => (zIndex.value = 9999));
+});
+
 defineProps({
   backAt: { type: String, default: "" },
   email: { type: String, default: "" },
@@ -94,6 +118,7 @@ function reload() {
   border-radius: var(--radius-medium);
   box-shadow: var(--shadow-card);
   box-sizing: border-box;
+  position: relative;
 
   @media (max-width: 480px) {
     padding: 28px 20px 32px;
@@ -164,7 +189,7 @@ function reload() {
   margin: 0;
 }
 
-.maintenance__button {
+.maintenance__button, .ghost_button {
   @include mixins.button-primary;
   width: 100%;
   padding: 18px 22px;
@@ -174,6 +199,16 @@ function reload() {
     outline: 2px solid var(--emerald-green);
     outline-offset: 3px;
   }
+}
+
+.ghost_button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    z-index: -1;
+
 }
 
 .maintenance__contact {

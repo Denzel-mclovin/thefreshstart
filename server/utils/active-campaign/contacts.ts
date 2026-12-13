@@ -223,6 +223,7 @@
 
 import { activeCampaign } from "../activeCampaingClient";
 import { ACTIVE_CAMPAIGN_FIELDS } from "./fields";
+import { OPTION_LABELS } from "../application";
 
 type ActiveCampaignContact = {
   id: string;
@@ -296,7 +297,11 @@ const buildFieldValues = (data: ContactData) => {
     [ACTIVE_CAMPAIGN_FIELDS.Q1_REMOTE_WORK, data.q1],
     // the $3,000 question lives in the same AC field as the old "q4"
     [ACTIVE_CAMPAIGN_FIELDS.Q4_FINANCIAL_READINESS, data.investment ?? data.q4],
-    [ACTIVE_CAMPAIGN_FIELDS.TIMELINE, data.timeline],
+    // radio field in AC: the option text must match the modal text exactly
+    [
+      ACTIVE_CAMPAIGN_FIELDS.TIMELINE,
+      data.timeline ? OPTION_LABELS.timeline?.[data.timeline] ?? data.timeline : undefined,
+    ],
     [ACTIVE_CAMPAIGN_FIELDS.DECISION_MAKER, data.decisionMaker],
     [ACTIVE_CAMPAIGN_FIELDS.WORK_INCOME, data.workIncome],
     [ACTIVE_CAMPAIGN_FIELDS.FIT_STATEMENT, data.fitStatement],
