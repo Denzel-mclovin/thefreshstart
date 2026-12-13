@@ -57,6 +57,8 @@ export default defineNuxtConfig({
     metaCapiAccessToken: process.env.META_CAPI_ACCESS_TOKEN || process.env.META_ACCESS_TOKEN,
     metaGraphVersion: process.env.META_GRAPH_VERSION || "v26.0",
     metaTestEventCode: process.env.META_TEST_EVENT_CODE,
+    tgBotToken: process.env.TELEGRAM_BOT_TOKEN,
+    tgChatId: process.env.TELEGRAM_CHAT_ID,
 
     public: {
       supabaseKey: process.env.SUPABASE_KEY,
