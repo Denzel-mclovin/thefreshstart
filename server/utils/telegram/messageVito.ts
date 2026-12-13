@@ -1,20 +1,20 @@
-import nuxtConfig from "~/nuxt.config";
 import { OPTION_LABELS } from "../application";
 
 function escapeHtml(value: unknown) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-type TelegramButton = { text: string; url: string };
+type TelegramButton = { text: string; url?: string; copy_text?: { text: string } };
 
 async function postToChat(
   token: string,
   chatId: string,
   text: string,
-  button?: TelegramButton,
+  buttons: TelegramButton[] = [],
 ) {
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
@@ -24,12 +24,8 @@ async function postToChat(
       text,
       parse_mode: "HTML",
       disable_web_page_preview: true,
-      ...(button
-        ? {
-            reply_markup: {
-              inline_keyboard: [[{ text: button.text, url: button.url }]],
-            },
-          }
+      ...(buttons.length
+        ? { reply_markup: { inline_keyboard: buttons.map((b) => [b]) } }
         : {}),
     }),
     signal: AbortSignal.timeout(8000),
@@ -38,29 +34,59 @@ async function postToChat(
   return { ok: res.ok && data.ok, description: data.description || res.statusText };
 }
 
+async function postWithRetry(...args: Parameters<typeof postToChat>) {
+  try {
+    return await postToChat(...args);
+  } catch (err: any) {
+    console.warn("Telegram retry:", err?.message, err?.cause?.code);
+    return await postToChat(...args);
+  }
+}
+
+function copyableLink(url: string) {
+  if (url.length <= 256) return url;
+  const short = new URL(url);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "hide_gdpr_banner"]
+    .forEach((key) => short.searchParams.delete(key));
+  const result = short.toString();
+  return result.length <= 256 ? result : null;
+}
+
 export async function sendTelegramMessage(
   text: string,
-  options: { button?: TelegramButton } = {},
+  options: { button?: TelegramButton & { url: string }; copyLink?: boolean } = {},
 ) {
-    const config = useRuntimeConfig();
-    const token = config.tgBotToken;
-    const chatIds = (config.tgChatId || "")
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
+  const config = useRuntimeConfig();
+  const token = config.tgBotToken;
+  const chatIds = (config.tgChatId || "")
+    .split(",")
+    .map((s: string) => s.trim())
+    .filter(Boolean);
 
   if (!token || !chatIds.length) {
     throw new Error("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_IDS are not configured");
   }
 
-  const results = await Promise.allSettled(
-    chatIds.map(async (chatId) => {
-      let r = await postToChat(token, chatId, text, options.button);
+  const { button, copyLink } = options;
+  const buttons: TelegramButton[] = button ? [button] : [];
+  let message = text;
 
-      // if Telegram rejects the button (e.g. invalid url), the alert must still arrive
-      if (!r.ok && options.button && /button/i.test(r.description)) {
-        const fallback = `${text}\n\n<a href="${escapeHtml(options.button.url)}">${escapeHtml(options.button.text)}</a>`;
-        r = await postToChat(token, chatId, fallback);
+  if (button && copyLink) {
+    const link = copyableLink(button.url);
+    if (link) {
+      buttons.push({ text: "🔗 Copy link", copy_text: { text: link } });
+    } else {
+      message += `\n\n<code>${escapeHtml(button.url)}</code>`;
+    }
+  }
+
+  const results = await Promise.allSettled(
+    chatIds.map(async (chatId: string) => {
+      let r = await postWithRetry(token, chatId, message, buttons);
+
+      if (!r.ok && button && /button/i.test(r.description)) {
+        const fallback = `${message}\n\n<a href="${escapeHtml(button.url)}">${escapeHtml(button.text)}</a>`;
+        r = await postWithRetry(token, chatId, fallback);
       }
 
       if (!r.ok) throw new Error(`Telegram ${chatId}: ${r.description}`);
@@ -71,7 +97,6 @@ export async function sendTelegramMessage(
     (r): r is PromiseRejectedResult => r.status === "rejected",
   );
   failed.forEach((f) => console.error(f.reason?.message || f.reason));
-  // fail only when nobody received the message
   if (failed.length === results.length) {
     throw new Error("Telegram: message was not delivered to any chat");
   }
@@ -148,5 +173,6 @@ export async function notifyQualifiedLead(lead: Record<string, any>) {
 
   await sendTelegramMessage(text, {
     button: { text: "📅 Book the decision call", url: bookingLink(lead) },
+    copyLink: true,
   });
 }
