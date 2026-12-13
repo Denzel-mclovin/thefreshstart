@@ -528,7 +528,7 @@ const quizSession = useCookie("quiz_session", {
   sameSite: "lax",
 });
 
-const phase = ref("questions"); // intro | questions | loading | ending
+const phase = ref("intro"); // intro | questions | loading | ending
 const stepIdx = ref(0);
 const transitionName = ref("slide-up");
 
