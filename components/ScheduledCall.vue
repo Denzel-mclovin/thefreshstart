@@ -34,9 +34,17 @@
             <h1>Your Call Is Scheduled!</h1>
 
             <p>
-              You'll be meeting with Vito from our team. Watch the short video
-              below before you talk. It'll tell you exactly what to expect and
-              make your time together as productive as possible."
+              You'll be meeting with Vito from our team.
+            </p>
+
+            <p>
+              What this call is: 45 minutes with Vito, where we run your actual numbers. What you earn, what you keep after tax, what your monthly life actually costs in Mexico. Then we decide together whether the Fresh Start program fits your situation. The program is $3,000 for a 90-day engagement, and this call is where that decision gets made. Some people leave with their first 30 days mapped out. Some leave with a straight "not yet," and that's a useful answer too. Either way, come ready to make the call, not just take one.
+            </p>
+          </div>
+
+          <div class="text_content">
+            <p>
+              <b>Watch the short video below before you talk. It'll tell you exactly what to expect and make your time together as productive as possible.</b>
             </p>
           </div>
         </div>

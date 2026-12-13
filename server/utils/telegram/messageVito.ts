@@ -1,3 +1,4 @@
+import nuxtConfig from "~/nuxt.config";
 import { OPTION_LABELS } from "../application";
 
 function escapeHtml(value: unknown) {
