@@ -12,6 +12,7 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   UTM_CONTENT: "48",
   FB_CLICK_ID: "49",
   FBC: "50",
+  
   FBP: "51",
   REFERRER: "52",
   LANDING_PAGE: "53",
