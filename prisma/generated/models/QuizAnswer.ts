@@ -41,6 +41,7 @@ export type QuizAnswerMinAggregateOutputType = {
   questionId: number | null
   question: string | null
   answer: string | null
+  questionKey: string | null
 }
 
 export type QuizAnswerMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type QuizAnswerMaxAggregateOutputType = {
   questionId: number | null
   question: string | null
   answer: string | null
+  questionKey: string | null
 }
 
 export type QuizAnswerCountAggregateOutputType = {
@@ -59,6 +61,7 @@ export type QuizAnswerCountAggregateOutputType = {
   questionId: number
   question: number
   answer: number
+  questionKey: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type QuizAnswerMinAggregateInputType = {
   questionId?: true
   question?: true
   answer?: true
+  questionKey?: true
 }
 
 export type QuizAnswerMaxAggregateInputType = {
@@ -87,6 +91,7 @@ export type QuizAnswerMaxAggregateInputType = {
   questionId?: true
   question?: true
   answer?: true
+  questionKey?: true
 }
 
 export type QuizAnswerCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type QuizAnswerCountAggregateInputType = {
   questionId?: true
   question?: true
   answer?: true
+  questionKey?: true
   _all?: true
 }
 
@@ -192,6 +198,7 @@ export type QuizAnswerGroupByOutputType = {
   questionId: number
   question: string
   answer: string
+  questionKey: string | null
   _count: QuizAnswerCountAggregateOutputType | null
   _avg: QuizAnswerAvgAggregateOutputType | null
   _sum: QuizAnswerSumAggregateOutputType | null
@@ -224,6 +231,7 @@ export type QuizAnswerWhereInput = {
   questionId?: Prisma.IntFilter<"QuizAnswer"> | number
   question?: Prisma.StringFilter<"QuizAnswer"> | string
   answer?: Prisma.StringFilter<"QuizAnswer"> | string
+  questionKey?: Prisma.StringNullableFilter<"QuizAnswer"> | string | null
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
 }
 
@@ -234,6 +242,7 @@ export type QuizAnswerOrderByWithRelationInput = {
   questionId?: Prisma.SortOrder
   question?: Prisma.SortOrder
   answer?: Prisma.SortOrder
+  questionKey?: Prisma.SortOrderInput | Prisma.SortOrder
   lead?: Prisma.LeadOrderByWithRelationInput
 }
 
@@ -248,6 +257,7 @@ export type QuizAnswerWhereUniqueInput = Prisma.AtLeast<{
   questionId?: Prisma.IntFilter<"QuizAnswer"> | number
   question?: Prisma.StringFilter<"QuizAnswer"> | string
   answer?: Prisma.StringFilter<"QuizAnswer"> | string
+  questionKey?: Prisma.StringNullableFilter<"QuizAnswer"> | string | null
   lead?: Prisma.XOR<Prisma.LeadScalarRelationFilter, Prisma.LeadWhereInput>
 }, "id" | "leadId_questionId">
 
@@ -258,6 +268,7 @@ export type QuizAnswerOrderByWithAggregationInput = {
   questionId?: Prisma.SortOrder
   question?: Prisma.SortOrder
   answer?: Prisma.SortOrder
+  questionKey?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.QuizAnswerCountOrderByAggregateInput
   _avg?: Prisma.QuizAnswerAvgOrderByAggregateInput
   _max?: Prisma.QuizAnswerMaxOrderByAggregateInput
@@ -275,6 +286,7 @@ export type QuizAnswerScalarWhereWithAggregatesInput = {
   questionId?: Prisma.IntWithAggregatesFilter<"QuizAnswer"> | number
   question?: Prisma.StringWithAggregatesFilter<"QuizAnswer"> | string
   answer?: Prisma.StringWithAggregatesFilter<"QuizAnswer"> | string
+  questionKey?: Prisma.StringNullableWithAggregatesFilter<"QuizAnswer"> | string | null
 }
 
 export type QuizAnswerCreateInput = {
@@ -283,6 +295,7 @@ export type QuizAnswerCreateInput = {
   questionId: number
   question: string
   answer: string
+  questionKey?: string | null
   lead: Prisma.LeadCreateNestedOneWithoutAnswersInput
 }
 
@@ -293,6 +306,7 @@ export type QuizAnswerUncheckedCreateInput = {
   questionId: number
   question: string
   answer: string
+  questionKey?: string | null
 }
 
 export type QuizAnswerUpdateInput = {
@@ -301,6 +315,7 @@ export type QuizAnswerUpdateInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lead?: Prisma.LeadUpdateOneRequiredWithoutAnswersNestedInput
 }
 
@@ -311,6 +326,7 @@ export type QuizAnswerUncheckedUpdateInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type QuizAnswerCreateManyInput = {
@@ -320,6 +336,7 @@ export type QuizAnswerCreateManyInput = {
   questionId: number
   question: string
   answer: string
+  questionKey?: string | null
 }
 
 export type QuizAnswerUpdateManyMutationInput = {
@@ -328,6 +345,7 @@ export type QuizAnswerUpdateManyMutationInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type QuizAnswerUncheckedUpdateManyInput = {
@@ -337,6 +355,7 @@ export type QuizAnswerUncheckedUpdateManyInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type QuizAnswerListRelationFilter = {
@@ -361,6 +380,7 @@ export type QuizAnswerCountOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   question?: Prisma.SortOrder
   answer?: Prisma.SortOrder
+  questionKey?: Prisma.SortOrder
 }
 
 export type QuizAnswerAvgOrderByAggregateInput = {
@@ -374,6 +394,7 @@ export type QuizAnswerMaxOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   question?: Prisma.SortOrder
   answer?: Prisma.SortOrder
+  questionKey?: Prisma.SortOrder
 }
 
 export type QuizAnswerMinOrderByAggregateInput = {
@@ -383,6 +404,7 @@ export type QuizAnswerMinOrderByAggregateInput = {
   questionId?: Prisma.SortOrder
   question?: Prisma.SortOrder
   answer?: Prisma.SortOrder
+  questionKey?: Prisma.SortOrder
 }
 
 export type QuizAnswerSumOrderByAggregateInput = {
@@ -437,6 +459,7 @@ export type QuizAnswerCreateWithoutLeadInput = {
   questionId: number
   question: string
   answer: string
+  questionKey?: string | null
 }
 
 export type QuizAnswerUncheckedCreateWithoutLeadInput = {
@@ -445,6 +468,7 @@ export type QuizAnswerUncheckedCreateWithoutLeadInput = {
   questionId: number
   question: string
   answer: string
+  questionKey?: string | null
 }
 
 export type QuizAnswerCreateOrConnectWithoutLeadInput = {
@@ -483,6 +507,7 @@ export type QuizAnswerScalarWhereInput = {
   questionId?: Prisma.IntFilter<"QuizAnswer"> | number
   question?: Prisma.StringFilter<"QuizAnswer"> | string
   answer?: Prisma.StringFilter<"QuizAnswer"> | string
+  questionKey?: Prisma.StringNullableFilter<"QuizAnswer"> | string | null
 }
 
 export type QuizAnswerCreateManyLeadInput = {
@@ -491,6 +516,7 @@ export type QuizAnswerCreateManyLeadInput = {
   questionId: number
   question: string
   answer: string
+  questionKey?: string | null
 }
 
 export type QuizAnswerUpdateWithoutLeadInput = {
@@ -499,6 +525,7 @@ export type QuizAnswerUpdateWithoutLeadInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type QuizAnswerUncheckedUpdateWithoutLeadInput = {
@@ -507,6 +534,7 @@ export type QuizAnswerUncheckedUpdateWithoutLeadInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type QuizAnswerUncheckedUpdateManyWithoutLeadInput = {
@@ -515,6 +543,7 @@ export type QuizAnswerUncheckedUpdateManyWithoutLeadInput = {
   questionId?: Prisma.IntFieldUpdateOperationsInput | number
   question?: Prisma.StringFieldUpdateOperationsInput | string
   answer?: Prisma.StringFieldUpdateOperationsInput | string
+  questionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -526,6 +555,7 @@ export type QuizAnswerSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   questionId?: boolean
   question?: boolean
   answer?: boolean
+  questionKey?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quizAnswer"]>
 
@@ -536,6 +566,7 @@ export type QuizAnswerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   questionId?: boolean
   question?: boolean
   answer?: boolean
+  questionKey?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quizAnswer"]>
 
@@ -546,6 +577,7 @@ export type QuizAnswerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   questionId?: boolean
   question?: boolean
   answer?: boolean
+  questionKey?: boolean
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quizAnswer"]>
 
@@ -556,9 +588,10 @@ export type QuizAnswerSelectScalar = {
   questionId?: boolean
   question?: boolean
   answer?: boolean
+  questionKey?: boolean
 }
 
-export type QuizAnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "leadId" | "questionId" | "question" | "answer", ExtArgs["result"]["quizAnswer"]>
+export type QuizAnswerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "leadId" | "questionId" | "question" | "answer" | "questionKey", ExtArgs["result"]["quizAnswer"]>
 export type QuizAnswerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.LeadDefaultArgs<ExtArgs>
 }
@@ -581,6 +614,7 @@ export type $QuizAnswerPayload<ExtArgs extends runtime.Types.Extensions.Internal
     questionId: number
     question: string
     answer: string
+    questionKey: string | null
   }, ExtArgs["result"]["quizAnswer"]>
   composites: {}
 }
@@ -1011,6 +1045,7 @@ export interface QuizAnswerFieldRefs {
   readonly questionId: Prisma.FieldRef<"QuizAnswer", 'Int'>
   readonly question: Prisma.FieldRef<"QuizAnswer", 'String'>
   readonly answer: Prisma.FieldRef<"QuizAnswer", 'String'>
+  readonly questionKey: Prisma.FieldRef<"QuizAnswer", 'String'>
 }
     
 

@@ -471,8 +471,8 @@ export default defineEventHandler(async (event) => {
           smsConsent:
             isContactSubmit && typeof consentSms === "boolean"
               ? consentSms
-                ? "yes"
-                : "no"
+                ? "YES"
+                : "NO"
               : undefined,
           utmSource: ac.utmSource,
           utmMedium: ac.utmMedium,
@@ -524,7 +524,7 @@ export default defineEventHandler(async (event) => {
         await notifyQualifiedLead(lead);
       } catch (tgErr: any) {
         console.error("Telegram alert failed:", tgErr?.message || tgErr);
-        await prisma.lead.updateMany({
+        await prisma.lead.update({
           where: { id: lead.id },
           data: { qualifiedNotifiedAt: null }, // allow a retry on the next submit
         });

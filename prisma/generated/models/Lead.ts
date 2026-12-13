@@ -29,11 +29,13 @@ export type AggregateLead = {
 export type LeadAvgAggregateOutputType = {
   quizAttempts: number | null
   lastStep: number | null
+  applicationVersion: number | null
 }
 
 export type LeadSumAggregateOutputType = {
   quizAttempts: number | null
   lastStep: number | null
+  applicationVersion: number | null
 }
 
 export type LeadMinAggregateOutputType = {
@@ -74,6 +76,15 @@ export type LeadMinAggregateOutputType = {
   q4FinancialReadiness: string | null
   q5ConcernCode: string | null
   q5ConcernFreetext: string | null
+  applicationVersion: number | null
+  lane: string | null
+  q3Investment: string | null
+  q4Timeline: string | null
+  q5DecisionMaker: string | null
+  q6WorkIncome: string | null
+  q7FitStatement: string | null
+  breakdownRequestedAt: Date | null
+  qualifiedNotifiedAt: Date | null
   status: $Enums.LeadStatus | null
   firstVisitAt: Date | null
   quizStartedAt: Date | null
@@ -84,6 +95,12 @@ export type LeadMinAggregateOutputType = {
   callOutcomeAt: Date | null
   closedAt: Date | null
   refundedAt: Date | null
+  consentSms: boolean | null
+  consentSmsAt: Date | null
+  consentSmsText: string | null
+  consentEmail: boolean | null
+  consentIp: string | null
+  consentUserAgent: string | null
   activeCampaignContactId: string | null
   sellerId: string | null
   assignedAt: Date | null
@@ -127,6 +144,15 @@ export type LeadMaxAggregateOutputType = {
   q4FinancialReadiness: string | null
   q5ConcernCode: string | null
   q5ConcernFreetext: string | null
+  applicationVersion: number | null
+  lane: string | null
+  q3Investment: string | null
+  q4Timeline: string | null
+  q5DecisionMaker: string | null
+  q6WorkIncome: string | null
+  q7FitStatement: string | null
+  breakdownRequestedAt: Date | null
+  qualifiedNotifiedAt: Date | null
   status: $Enums.LeadStatus | null
   firstVisitAt: Date | null
   quizStartedAt: Date | null
@@ -137,6 +163,12 @@ export type LeadMaxAggregateOutputType = {
   callOutcomeAt: Date | null
   closedAt: Date | null
   refundedAt: Date | null
+  consentSms: boolean | null
+  consentSmsAt: Date | null
+  consentSmsText: string | null
+  consentEmail: boolean | null
+  consentIp: string | null
+  consentUserAgent: string | null
   activeCampaignContactId: string | null
   sellerId: string | null
   assignedAt: Date | null
@@ -180,6 +212,15 @@ export type LeadCountAggregateOutputType = {
   q4FinancialReadiness: number
   q5ConcernCode: number
   q5ConcernFreetext: number
+  applicationVersion: number
+  lane: number
+  q3Investment: number
+  q4Timeline: number
+  q5DecisionMaker: number
+  q6WorkIncome: number
+  q7FitStatement: number
+  breakdownRequestedAt: number
+  qualifiedNotifiedAt: number
   status: number
   firstVisitAt: number
   quizStartedAt: number
@@ -190,6 +231,12 @@ export type LeadCountAggregateOutputType = {
   callOutcomeAt: number
   closedAt: number
   refundedAt: number
+  consentSms: number
+  consentSmsAt: number
+  consentSmsText: number
+  consentEmail: number
+  consentIp: number
+  consentUserAgent: number
   activeCampaignContactId: number
   sellerId: number
   assignedAt: number
@@ -200,11 +247,13 @@ export type LeadCountAggregateOutputType = {
 export type LeadAvgAggregateInputType = {
   quizAttempts?: true
   lastStep?: true
+  applicationVersion?: true
 }
 
 export type LeadSumAggregateInputType = {
   quizAttempts?: true
   lastStep?: true
+  applicationVersion?: true
 }
 
 export type LeadMinAggregateInputType = {
@@ -245,6 +294,15 @@ export type LeadMinAggregateInputType = {
   q4FinancialReadiness?: true
   q5ConcernCode?: true
   q5ConcernFreetext?: true
+  applicationVersion?: true
+  lane?: true
+  q3Investment?: true
+  q4Timeline?: true
+  q5DecisionMaker?: true
+  q6WorkIncome?: true
+  q7FitStatement?: true
+  breakdownRequestedAt?: true
+  qualifiedNotifiedAt?: true
   status?: true
   firstVisitAt?: true
   quizStartedAt?: true
@@ -255,6 +313,12 @@ export type LeadMinAggregateInputType = {
   callOutcomeAt?: true
   closedAt?: true
   refundedAt?: true
+  consentSms?: true
+  consentSmsAt?: true
+  consentSmsText?: true
+  consentEmail?: true
+  consentIp?: true
+  consentUserAgent?: true
   activeCampaignContactId?: true
   sellerId?: true
   assignedAt?: true
@@ -298,6 +362,15 @@ export type LeadMaxAggregateInputType = {
   q4FinancialReadiness?: true
   q5ConcernCode?: true
   q5ConcernFreetext?: true
+  applicationVersion?: true
+  lane?: true
+  q3Investment?: true
+  q4Timeline?: true
+  q5DecisionMaker?: true
+  q6WorkIncome?: true
+  q7FitStatement?: true
+  breakdownRequestedAt?: true
+  qualifiedNotifiedAt?: true
   status?: true
   firstVisitAt?: true
   quizStartedAt?: true
@@ -308,6 +381,12 @@ export type LeadMaxAggregateInputType = {
   callOutcomeAt?: true
   closedAt?: true
   refundedAt?: true
+  consentSms?: true
+  consentSmsAt?: true
+  consentSmsText?: true
+  consentEmail?: true
+  consentIp?: true
+  consentUserAgent?: true
   activeCampaignContactId?: true
   sellerId?: true
   assignedAt?: true
@@ -351,6 +430,15 @@ export type LeadCountAggregateInputType = {
   q4FinancialReadiness?: true
   q5ConcernCode?: true
   q5ConcernFreetext?: true
+  applicationVersion?: true
+  lane?: true
+  q3Investment?: true
+  q4Timeline?: true
+  q5DecisionMaker?: true
+  q6WorkIncome?: true
+  q7FitStatement?: true
+  breakdownRequestedAt?: true
+  qualifiedNotifiedAt?: true
   status?: true
   firstVisitAt?: true
   quizStartedAt?: true
@@ -361,6 +449,12 @@ export type LeadCountAggregateInputType = {
   callOutcomeAt?: true
   closedAt?: true
   refundedAt?: true
+  consentSms?: true
+  consentSmsAt?: true
+  consentSmsText?: true
+  consentEmail?: true
+  consentIp?: true
+  consentUserAgent?: true
   activeCampaignContactId?: true
   sellerId?: true
   assignedAt?: true
@@ -491,6 +585,15 @@ export type LeadGroupByOutputType = {
   q4FinancialReadiness: string | null
   q5ConcernCode: string | null
   q5ConcernFreetext: string | null
+  applicationVersion: number
+  lane: string | null
+  q3Investment: string | null
+  q4Timeline: string | null
+  q5DecisionMaker: string | null
+  q6WorkIncome: string | null
+  q7FitStatement: string | null
+  breakdownRequestedAt: Date | null
+  qualifiedNotifiedAt: Date | null
   status: $Enums.LeadStatus
   firstVisitAt: Date | null
   quizStartedAt: Date | null
@@ -501,6 +604,12 @@ export type LeadGroupByOutputType = {
   callOutcomeAt: Date | null
   closedAt: Date | null
   refundedAt: Date | null
+  consentSms: boolean
+  consentSmsAt: Date | null
+  consentSmsText: string | null
+  consentEmail: boolean
+  consentIp: string | null
+  consentUserAgent: string | null
   activeCampaignContactId: string | null
   sellerId: string | null
   assignedAt: Date | null
@@ -567,6 +676,15 @@ export type LeadWhereInput = {
   q4FinancialReadiness?: Prisma.StringNullableFilter<"Lead"> | string | null
   q5ConcernCode?: Prisma.StringNullableFilter<"Lead"> | string | null
   q5ConcernFreetext?: Prisma.StringNullableFilter<"Lead"> | string | null
+  applicationVersion?: Prisma.IntFilter<"Lead"> | number
+  lane?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q3Investment?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q4Timeline?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q5DecisionMaker?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q6WorkIncome?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q7FitStatement?: Prisma.StringNullableFilter<"Lead"> | string | null
+  breakdownRequestedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  qualifiedNotifiedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -577,6 +695,12 @@ export type LeadWhereInput = {
   callOutcomeAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   closedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  consentSms?: Prisma.BoolFilter<"Lead"> | boolean
+  consentSmsAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  consentSmsText?: Prisma.StringNullableFilter<"Lead"> | string | null
+  consentEmail?: Prisma.BoolFilter<"Lead"> | boolean
+  consentIp?: Prisma.StringNullableFilter<"Lead"> | string | null
+  consentUserAgent?: Prisma.StringNullableFilter<"Lead"> | string | null
   activeCampaignContactId?: Prisma.StringNullableFilter<"Lead"> | string | null
   sellerId?: Prisma.StringNullableFilter<"Lead"> | string | null
   assignedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -624,6 +748,15 @@ export type LeadOrderByWithRelationInput = {
   q4FinancialReadiness?: Prisma.SortOrderInput | Prisma.SortOrder
   q5ConcernCode?: Prisma.SortOrderInput | Prisma.SortOrder
   q5ConcernFreetext?: Prisma.SortOrderInput | Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
+  lane?: Prisma.SortOrderInput | Prisma.SortOrder
+  q3Investment?: Prisma.SortOrderInput | Prisma.SortOrder
+  q4Timeline?: Prisma.SortOrderInput | Prisma.SortOrder
+  q5DecisionMaker?: Prisma.SortOrderInput | Prisma.SortOrder
+  q6WorkIncome?: Prisma.SortOrderInput | Prisma.SortOrder
+  q7FitStatement?: Prisma.SortOrderInput | Prisma.SortOrder
+  breakdownRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  qualifiedNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrderInput | Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -634,6 +767,12 @@ export type LeadOrderByWithRelationInput = {
   callOutcomeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentSms?: Prisma.SortOrder
+  consentSmsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentSmsText?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentEmail?: Prisma.SortOrder
+  consentIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentUserAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCampaignContactId?: Prisma.SortOrderInput | Prisma.SortOrder
   sellerId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -684,6 +823,15 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   q4FinancialReadiness?: Prisma.StringNullableFilter<"Lead"> | string | null
   q5ConcernCode?: Prisma.StringNullableFilter<"Lead"> | string | null
   q5ConcernFreetext?: Prisma.StringNullableFilter<"Lead"> | string | null
+  applicationVersion?: Prisma.IntFilter<"Lead"> | number
+  lane?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q3Investment?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q4Timeline?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q5DecisionMaker?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q6WorkIncome?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q7FitStatement?: Prisma.StringNullableFilter<"Lead"> | string | null
+  breakdownRequestedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  qualifiedNotifiedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -694,6 +842,12 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   callOutcomeAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   closedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  consentSms?: Prisma.BoolFilter<"Lead"> | boolean
+  consentSmsAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  consentSmsText?: Prisma.StringNullableFilter<"Lead"> | string | null
+  consentEmail?: Prisma.BoolFilter<"Lead"> | boolean
+  consentIp?: Prisma.StringNullableFilter<"Lead"> | string | null
+  consentUserAgent?: Prisma.StringNullableFilter<"Lead"> | string | null
   activeCampaignContactId?: Prisma.StringNullableFilter<"Lead"> | string | null
   sellerId?: Prisma.StringNullableFilter<"Lead"> | string | null
   assignedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -741,6 +895,15 @@ export type LeadOrderByWithAggregationInput = {
   q4FinancialReadiness?: Prisma.SortOrderInput | Prisma.SortOrder
   q5ConcernCode?: Prisma.SortOrderInput | Prisma.SortOrder
   q5ConcernFreetext?: Prisma.SortOrderInput | Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
+  lane?: Prisma.SortOrderInput | Prisma.SortOrder
+  q3Investment?: Prisma.SortOrderInput | Prisma.SortOrder
+  q4Timeline?: Prisma.SortOrderInput | Prisma.SortOrder
+  q5DecisionMaker?: Prisma.SortOrderInput | Prisma.SortOrder
+  q6WorkIncome?: Prisma.SortOrderInput | Prisma.SortOrder
+  q7FitStatement?: Prisma.SortOrderInput | Prisma.SortOrder
+  breakdownRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  qualifiedNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrderInput | Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -751,6 +914,12 @@ export type LeadOrderByWithAggregationInput = {
   callOutcomeAt?: Prisma.SortOrderInput | Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   refundedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentSms?: Prisma.SortOrder
+  consentSmsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentSmsText?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentEmail?: Prisma.SortOrder
+  consentIp?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentUserAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCampaignContactId?: Prisma.SortOrderInput | Prisma.SortOrder
   sellerId?: Prisma.SortOrderInput | Prisma.SortOrder
   assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -802,6 +971,15 @@ export type LeadScalarWhereWithAggregatesInput = {
   q4FinancialReadiness?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   q5ConcernCode?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   q5ConcernFreetext?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  applicationVersion?: Prisma.IntWithAggregatesFilter<"Lead"> | number
+  lane?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  q3Investment?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  q4Timeline?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  q5DecisionMaker?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  q6WorkIncome?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  q7FitStatement?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  breakdownRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+  qualifiedNotifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   status?: Prisma.EnumLeadStatusWithAggregatesFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
@@ -812,6 +990,12 @@ export type LeadScalarWhereWithAggregatesInput = {
   callOutcomeAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   closedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   refundedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+  consentSms?: Prisma.BoolWithAggregatesFilter<"Lead"> | boolean
+  consentSmsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+  consentSmsText?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  consentEmail?: Prisma.BoolWithAggregatesFilter<"Lead"> | boolean
+  consentIp?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
+  consentUserAgent?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   activeCampaignContactId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   sellerId?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   assignedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
@@ -855,6 +1039,15 @@ export type LeadCreateInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -865,6 +1058,12 @@ export type LeadCreateInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
   seller?: Prisma.SellerCreateNestedOneWithoutLeadsInput
@@ -911,6 +1110,15 @@ export type LeadUncheckedCreateInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -921,6 +1129,12 @@ export type LeadUncheckedCreateInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   sellerId?: string | null
   assignedAt?: Date | string | null
@@ -967,6 +1181,15 @@ export type LeadUpdateInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -977,6 +1200,12 @@ export type LeadUpdateInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   seller?: Prisma.SellerUpdateOneWithoutLeadsNestedInput
@@ -1023,6 +1252,15 @@ export type LeadUncheckedUpdateInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1033,6 +1271,12 @@ export type LeadUncheckedUpdateInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1079,6 +1323,15 @@ export type LeadCreateManyInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1089,6 +1342,12 @@ export type LeadCreateManyInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   sellerId?: string | null
   assignedAt?: Date | string | null
@@ -1132,6 +1391,15 @@ export type LeadUpdateManyMutationInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1142,6 +1410,12 @@ export type LeadUpdateManyMutationInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -1184,6 +1458,15 @@ export type LeadUncheckedUpdateManyInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1194,6 +1477,12 @@ export type LeadUncheckedUpdateManyInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1247,6 +1536,15 @@ export type LeadCountOrderByAggregateInput = {
   q4FinancialReadiness?: Prisma.SortOrder
   q5ConcernCode?: Prisma.SortOrder
   q5ConcernFreetext?: Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
+  lane?: Prisma.SortOrder
+  q3Investment?: Prisma.SortOrder
+  q4Timeline?: Prisma.SortOrder
+  q5DecisionMaker?: Prisma.SortOrder
+  q6WorkIncome?: Prisma.SortOrder
+  q7FitStatement?: Prisma.SortOrder
+  breakdownRequestedAt?: Prisma.SortOrder
+  qualifiedNotifiedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrder
@@ -1257,6 +1555,12 @@ export type LeadCountOrderByAggregateInput = {
   callOutcomeAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   refundedAt?: Prisma.SortOrder
+  consentSms?: Prisma.SortOrder
+  consentSmsAt?: Prisma.SortOrder
+  consentSmsText?: Prisma.SortOrder
+  consentEmail?: Prisma.SortOrder
+  consentIp?: Prisma.SortOrder
+  consentUserAgent?: Prisma.SortOrder
   activeCampaignContactId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
@@ -1265,6 +1569,7 @@ export type LeadCountOrderByAggregateInput = {
 export type LeadAvgOrderByAggregateInput = {
   quizAttempts?: Prisma.SortOrder
   lastStep?: Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
 }
 
 export type LeadMaxOrderByAggregateInput = {
@@ -1305,6 +1610,15 @@ export type LeadMaxOrderByAggregateInput = {
   q4FinancialReadiness?: Prisma.SortOrder
   q5ConcernCode?: Prisma.SortOrder
   q5ConcernFreetext?: Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
+  lane?: Prisma.SortOrder
+  q3Investment?: Prisma.SortOrder
+  q4Timeline?: Prisma.SortOrder
+  q5DecisionMaker?: Prisma.SortOrder
+  q6WorkIncome?: Prisma.SortOrder
+  q7FitStatement?: Prisma.SortOrder
+  breakdownRequestedAt?: Prisma.SortOrder
+  qualifiedNotifiedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrder
@@ -1315,6 +1629,12 @@ export type LeadMaxOrderByAggregateInput = {
   callOutcomeAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   refundedAt?: Prisma.SortOrder
+  consentSms?: Prisma.SortOrder
+  consentSmsAt?: Prisma.SortOrder
+  consentSmsText?: Prisma.SortOrder
+  consentEmail?: Prisma.SortOrder
+  consentIp?: Prisma.SortOrder
+  consentUserAgent?: Prisma.SortOrder
   activeCampaignContactId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
@@ -1358,6 +1678,15 @@ export type LeadMinOrderByAggregateInput = {
   q4FinancialReadiness?: Prisma.SortOrder
   q5ConcernCode?: Prisma.SortOrder
   q5ConcernFreetext?: Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
+  lane?: Prisma.SortOrder
+  q3Investment?: Prisma.SortOrder
+  q4Timeline?: Prisma.SortOrder
+  q5DecisionMaker?: Prisma.SortOrder
+  q6WorkIncome?: Prisma.SortOrder
+  q7FitStatement?: Prisma.SortOrder
+  breakdownRequestedAt?: Prisma.SortOrder
+  qualifiedNotifiedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrder
@@ -1368,6 +1697,12 @@ export type LeadMinOrderByAggregateInput = {
   callOutcomeAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   refundedAt?: Prisma.SortOrder
+  consentSms?: Prisma.SortOrder
+  consentSmsAt?: Prisma.SortOrder
+  consentSmsText?: Prisma.SortOrder
+  consentEmail?: Prisma.SortOrder
+  consentIp?: Prisma.SortOrder
+  consentUserAgent?: Prisma.SortOrder
   activeCampaignContactId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
@@ -1376,6 +1711,7 @@ export type LeadMinOrderByAggregateInput = {
 export type LeadSumOrderByAggregateInput = {
   quizAttempts?: Prisma.SortOrder
   lastStep?: Prisma.SortOrder
+  applicationVersion?: Prisma.SortOrder
 }
 
 export type LeadScalarRelationFilter = {
@@ -1513,6 +1849,15 @@ export type LeadCreateWithoutSellerInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1523,6 +1868,12 @@ export type LeadCreateWithoutSellerInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
   answers?: Prisma.QuizAnswerCreateNestedManyWithoutLeadInput
@@ -1568,6 +1919,15 @@ export type LeadUncheckedCreateWithoutSellerInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1578,6 +1938,12 @@ export type LeadUncheckedCreateWithoutSellerInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
   answers?: Prisma.QuizAnswerUncheckedCreateNestedManyWithoutLeadInput
@@ -1652,6 +2018,15 @@ export type LeadScalarWhereInput = {
   q4FinancialReadiness?: Prisma.StringNullableFilter<"Lead"> | string | null
   q5ConcernCode?: Prisma.StringNullableFilter<"Lead"> | string | null
   q5ConcernFreetext?: Prisma.StringNullableFilter<"Lead"> | string | null
+  applicationVersion?: Prisma.IntFilter<"Lead"> | number
+  lane?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q3Investment?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q4Timeline?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q5DecisionMaker?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q6WorkIncome?: Prisma.StringNullableFilter<"Lead"> | string | null
+  q7FitStatement?: Prisma.StringNullableFilter<"Lead"> | string | null
+  breakdownRequestedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  qualifiedNotifiedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -1662,6 +2037,12 @@ export type LeadScalarWhereInput = {
   callOutcomeAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   closedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   refundedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  consentSms?: Prisma.BoolFilter<"Lead"> | boolean
+  consentSmsAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  consentSmsText?: Prisma.StringNullableFilter<"Lead"> | string | null
+  consentEmail?: Prisma.BoolFilter<"Lead"> | boolean
+  consentIp?: Prisma.StringNullableFilter<"Lead"> | string | null
+  consentUserAgent?: Prisma.StringNullableFilter<"Lead"> | string | null
   activeCampaignContactId?: Prisma.StringNullableFilter<"Lead"> | string | null
   sellerId?: Prisma.StringNullableFilter<"Lead"> | string | null
   assignedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -1705,6 +2086,15 @@ export type LeadCreateWithoutClientInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1715,6 +2105,12 @@ export type LeadCreateWithoutClientInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
   seller?: Prisma.SellerCreateNestedOneWithoutLeadsInput
@@ -1760,6 +2156,15 @@ export type LeadUncheckedCreateWithoutClientInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1770,6 +2175,12 @@ export type LeadUncheckedCreateWithoutClientInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   sellerId?: string | null
   assignedAt?: Date | string | null
@@ -1831,6 +2242,15 @@ export type LeadUpdateWithoutClientInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1841,6 +2261,12 @@ export type LeadUpdateWithoutClientInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   seller?: Prisma.SellerUpdateOneWithoutLeadsNestedInput
@@ -1886,6 +2312,15 @@ export type LeadUncheckedUpdateWithoutClientInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1896,6 +2331,12 @@ export type LeadUncheckedUpdateWithoutClientInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1941,6 +2382,15 @@ export type LeadCreateWithoutAnswersInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1951,6 +2401,12 @@ export type LeadCreateWithoutAnswersInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
   seller?: Prisma.SellerCreateNestedOneWithoutLeadsInput
@@ -1996,6 +2452,15 @@ export type LeadUncheckedCreateWithoutAnswersInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2006,6 +2471,12 @@ export type LeadUncheckedCreateWithoutAnswersInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   sellerId?: string | null
   assignedAt?: Date | string | null
@@ -2067,6 +2538,15 @@ export type LeadUpdateWithoutAnswersInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2077,6 +2557,12 @@ export type LeadUpdateWithoutAnswersInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   seller?: Prisma.SellerUpdateOneWithoutLeadsNestedInput
@@ -2122,6 +2608,15 @@ export type LeadUncheckedUpdateWithoutAnswersInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2132,6 +2627,12 @@ export type LeadUncheckedUpdateWithoutAnswersInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2177,6 +2678,15 @@ export type LeadCreateWithoutStatusHistoryInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2187,6 +2697,12 @@ export type LeadCreateWithoutStatusHistoryInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
   seller?: Prisma.SellerCreateNestedOneWithoutLeadsInput
@@ -2232,6 +2748,15 @@ export type LeadUncheckedCreateWithoutStatusHistoryInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2242,6 +2767,12 @@ export type LeadUncheckedCreateWithoutStatusHistoryInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   sellerId?: string | null
   assignedAt?: Date | string | null
@@ -2303,6 +2834,15 @@ export type LeadUpdateWithoutStatusHistoryInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2313,6 +2853,12 @@ export type LeadUpdateWithoutStatusHistoryInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   seller?: Prisma.SellerUpdateOneWithoutLeadsNestedInput
@@ -2358,6 +2904,15 @@ export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2368,6 +2923,12 @@ export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sellerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2413,6 +2974,15 @@ export type LeadCreateManySellerInput = {
   q4FinancialReadiness?: string | null
   q5ConcernCode?: string | null
   q5ConcernFreetext?: string | null
+  applicationVersion?: number
+  lane?: string | null
+  q3Investment?: string | null
+  q4Timeline?: string | null
+  q5DecisionMaker?: string | null
+  q6WorkIncome?: string | null
+  q7FitStatement?: string | null
+  breakdownRequestedAt?: Date | string | null
+  qualifiedNotifiedAt?: Date | string | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2423,6 +2993,12 @@ export type LeadCreateManySellerInput = {
   callOutcomeAt?: Date | string | null
   closedAt?: Date | string | null
   refundedAt?: Date | string | null
+  consentSms?: boolean
+  consentSmsAt?: Date | string | null
+  consentSmsText?: string | null
+  consentEmail?: boolean
+  consentIp?: string | null
+  consentUserAgent?: string | null
   activeCampaignContactId?: string | null
   assignedAt?: Date | string | null
 }
@@ -2465,6 +3041,15 @@ export type LeadUpdateWithoutSellerInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2475,6 +3060,12 @@ export type LeadUpdateWithoutSellerInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   answers?: Prisma.QuizAnswerUpdateManyWithoutLeadNestedInput
@@ -2520,6 +3111,15 @@ export type LeadUncheckedUpdateWithoutSellerInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2530,6 +3130,12 @@ export type LeadUncheckedUpdateWithoutSellerInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   answers?: Prisma.QuizAnswerUncheckedUpdateManyWithoutLeadNestedInput
@@ -2575,6 +3181,15 @@ export type LeadUncheckedUpdateManyWithoutSellerInput = {
   q4FinancialReadiness?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   q5ConcernFreetext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applicationVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lane?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q3Investment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q4Timeline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q5DecisionMaker?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q6WorkIncome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2585,6 +3200,12 @@ export type LeadUncheckedUpdateManyWithoutSellerInput = {
   callOutcomeAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   refundedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSms?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentSmsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentSmsText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  consentIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentUserAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCampaignContactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -2667,6 +3288,15 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   q4FinancialReadiness?: boolean
   q5ConcernCode?: boolean
   q5ConcernFreetext?: boolean
+  applicationVersion?: boolean
+  lane?: boolean
+  q3Investment?: boolean
+  q4Timeline?: boolean
+  q5DecisionMaker?: boolean
+  q6WorkIncome?: boolean
+  q7FitStatement?: boolean
+  breakdownRequestedAt?: boolean
+  qualifiedNotifiedAt?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -2677,6 +3307,12 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   callOutcomeAt?: boolean
   closedAt?: boolean
   refundedAt?: boolean
+  consentSms?: boolean
+  consentSmsAt?: boolean
+  consentSmsText?: boolean
+  consentEmail?: boolean
+  consentIp?: boolean
+  consentUserAgent?: boolean
   activeCampaignContactId?: boolean
   sellerId?: boolean
   assignedAt?: boolean
@@ -2725,6 +3361,15 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   q4FinancialReadiness?: boolean
   q5ConcernCode?: boolean
   q5ConcernFreetext?: boolean
+  applicationVersion?: boolean
+  lane?: boolean
+  q3Investment?: boolean
+  q4Timeline?: boolean
+  q5DecisionMaker?: boolean
+  q6WorkIncome?: boolean
+  q7FitStatement?: boolean
+  breakdownRequestedAt?: boolean
+  qualifiedNotifiedAt?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -2735,6 +3380,12 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   callOutcomeAt?: boolean
   closedAt?: boolean
   refundedAt?: boolean
+  consentSms?: boolean
+  consentSmsAt?: boolean
+  consentSmsText?: boolean
+  consentEmail?: boolean
+  consentIp?: boolean
+  consentUserAgent?: boolean
   activeCampaignContactId?: boolean
   sellerId?: boolean
   assignedAt?: boolean
@@ -2779,6 +3430,15 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   q4FinancialReadiness?: boolean
   q5ConcernCode?: boolean
   q5ConcernFreetext?: boolean
+  applicationVersion?: boolean
+  lane?: boolean
+  q3Investment?: boolean
+  q4Timeline?: boolean
+  q5DecisionMaker?: boolean
+  q6WorkIncome?: boolean
+  q7FitStatement?: boolean
+  breakdownRequestedAt?: boolean
+  qualifiedNotifiedAt?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -2789,6 +3449,12 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   callOutcomeAt?: boolean
   closedAt?: boolean
   refundedAt?: boolean
+  consentSms?: boolean
+  consentSmsAt?: boolean
+  consentSmsText?: boolean
+  consentEmail?: boolean
+  consentIp?: boolean
+  consentUserAgent?: boolean
   activeCampaignContactId?: boolean
   sellerId?: boolean
   assignedAt?: boolean
@@ -2833,6 +3499,15 @@ export type LeadSelectScalar = {
   q4FinancialReadiness?: boolean
   q5ConcernCode?: boolean
   q5ConcernFreetext?: boolean
+  applicationVersion?: boolean
+  lane?: boolean
+  q3Investment?: boolean
+  q4Timeline?: boolean
+  q5DecisionMaker?: boolean
+  q6WorkIncome?: boolean
+  q7FitStatement?: boolean
+  breakdownRequestedAt?: boolean
+  qualifiedNotifiedAt?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -2843,12 +3518,18 @@ export type LeadSelectScalar = {
   callOutcomeAt?: boolean
   closedAt?: boolean
   refundedAt?: boolean
+  consentSms?: boolean
+  consentSmsAt?: boolean
+  consentSmsText?: boolean
+  consentEmail?: boolean
+  consentIp?: boolean
+  consentUserAgent?: boolean
   activeCampaignContactId?: boolean
   sellerId?: boolean
   assignedAt?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "sessionId" | "quizAttempts" | "lastStep" | "completedAt" | "firstName" | "lastName" | "phone" | "email" | "timezone" | "quizComment" | "qualified" | "calendlyInviteeUri" | "calendlyEventUri" | "trafficSource" | "utmSource" | "utmMedium" | "utmCampaign" | "utmTerm" | "utmContent" | "metaCampaignId" | "metaAdsetId" | "metaAdId" | "fbclid" | "fbc" | "fbp" | "referrer" | "landingPage" | "financingFlag" | "q1RemoteStatus" | "q2TimeCommitment" | "q3Autonomy" | "q4FinancialReadiness" | "q5ConcernCode" | "q5ConcernFreetext" | "status" | "firstVisitAt" | "quizStartedAt" | "leadCreatedAt" | "quizCompletedAt" | "bookingMadeAt" | "callScheduledFor" | "callOutcomeAt" | "closedAt" | "refundedAt" | "activeCampaignContactId" | "sellerId" | "assignedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "sessionId" | "quizAttempts" | "lastStep" | "completedAt" | "firstName" | "lastName" | "phone" | "email" | "timezone" | "quizComment" | "qualified" | "calendlyInviteeUri" | "calendlyEventUri" | "trafficSource" | "utmSource" | "utmMedium" | "utmCampaign" | "utmTerm" | "utmContent" | "metaCampaignId" | "metaAdsetId" | "metaAdId" | "fbclid" | "fbc" | "fbp" | "referrer" | "landingPage" | "financingFlag" | "q1RemoteStatus" | "q2TimeCommitment" | "q3Autonomy" | "q4FinancialReadiness" | "q5ConcernCode" | "q5ConcernFreetext" | "applicationVersion" | "lane" | "q3Investment" | "q4Timeline" | "q5DecisionMaker" | "q6WorkIncome" | "q7FitStatement" | "breakdownRequestedAt" | "qualifiedNotifiedAt" | "status" | "firstVisitAt" | "quizStartedAt" | "leadCreatedAt" | "quizCompletedAt" | "bookingMadeAt" | "callScheduledFor" | "callOutcomeAt" | "closedAt" | "refundedAt" | "consentSms" | "consentSmsAt" | "consentSmsText" | "consentEmail" | "consentIp" | "consentUserAgent" | "activeCampaignContactId" | "sellerId" | "assignedAt", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   seller?: boolean | Prisma.Lead$sellerArgs<ExtArgs>
   answers?: boolean | Prisma.Lead$answersArgs<ExtArgs>
@@ -2909,6 +3590,15 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     q4FinancialReadiness: string | null
     q5ConcernCode: string | null
     q5ConcernFreetext: string | null
+    applicationVersion: number
+    lane: string | null
+    q3Investment: string | null
+    q4Timeline: string | null
+    q5DecisionMaker: string | null
+    q6WorkIncome: string | null
+    q7FitStatement: string | null
+    breakdownRequestedAt: Date | null
+    qualifiedNotifiedAt: Date | null
     status: $Enums.LeadStatus
     firstVisitAt: Date | null
     quizStartedAt: Date | null
@@ -2919,6 +3609,12 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     callOutcomeAt: Date | null
     closedAt: Date | null
     refundedAt: Date | null
+    consentSms: boolean
+    consentSmsAt: Date | null
+    consentSmsText: string | null
+    consentEmail: boolean
+    consentIp: string | null
+    consentUserAgent: string | null
     activeCampaignContactId: string | null
     sellerId: string | null
     assignedAt: Date | null
@@ -3386,6 +4082,15 @@ export interface LeadFieldRefs {
   readonly q4FinancialReadiness: Prisma.FieldRef<"Lead", 'String'>
   readonly q5ConcernCode: Prisma.FieldRef<"Lead", 'String'>
   readonly q5ConcernFreetext: Prisma.FieldRef<"Lead", 'String'>
+  readonly applicationVersion: Prisma.FieldRef<"Lead", 'Int'>
+  readonly lane: Prisma.FieldRef<"Lead", 'String'>
+  readonly q3Investment: Prisma.FieldRef<"Lead", 'String'>
+  readonly q4Timeline: Prisma.FieldRef<"Lead", 'String'>
+  readonly q5DecisionMaker: Prisma.FieldRef<"Lead", 'String'>
+  readonly q6WorkIncome: Prisma.FieldRef<"Lead", 'String'>
+  readonly q7FitStatement: Prisma.FieldRef<"Lead", 'String'>
+  readonly breakdownRequestedAt: Prisma.FieldRef<"Lead", 'DateTime'>
+  readonly qualifiedNotifiedAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly status: Prisma.FieldRef<"Lead", 'LeadStatus'>
   readonly firstVisitAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly quizStartedAt: Prisma.FieldRef<"Lead", 'DateTime'>
@@ -3396,6 +4101,12 @@ export interface LeadFieldRefs {
   readonly callOutcomeAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly closedAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly refundedAt: Prisma.FieldRef<"Lead", 'DateTime'>
+  readonly consentSms: Prisma.FieldRef<"Lead", 'Boolean'>
+  readonly consentSmsAt: Prisma.FieldRef<"Lead", 'DateTime'>
+  readonly consentSmsText: Prisma.FieldRef<"Lead", 'String'>
+  readonly consentEmail: Prisma.FieldRef<"Lead", 'Boolean'>
+  readonly consentIp: Prisma.FieldRef<"Lead", 'String'>
+  readonly consentUserAgent: Prisma.FieldRef<"Lead", 'String'>
   readonly activeCampaignContactId: Prisma.FieldRef<"Lead", 'String'>
   readonly sellerId: Prisma.FieldRef<"Lead", 'String'>
   readonly assignedAt: Prisma.FieldRef<"Lead", 'DateTime'>
