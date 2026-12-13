@@ -200,7 +200,10 @@
                 role="status"
                 aria-live="polite"
               >
-                <Loader />
+                <!-- <Loader /> -->
+                 <div class="ios-spinner" aria-hidden="true">
+                  <div class="ios-spinner__blade" v-for="n in 12" :key="n"></div>
+                </div>
                 <h2 class="q-loading__title">Loading your results…</h2>
                 <p class="q-loading__sub">Reviewing your answers</p>
               </div>
@@ -449,17 +452,28 @@ const QUESTIONS = {
       { value: "exploring", label: "I’m mostly exploring options right now", ready: false },
     ],
   },
-  q5: {
+  // q5: {
+  //   id: 5,
+  //   type: "choice",
+  //   title: "Who else is part of this decision?",
+  //   cta: "Next",
+  //   options: [
+  //     { value: "just-me", label: "It’s just me" },
+  //     { value: "partner-in", label: "Me and my partner, we’re both in" },
+  //     { value: "family", label: "Me and my family" },
+  //     { value: "needs-buy-in", label: "I’d need to get someone else on board" },
+  //   ],
+  // },
+   q5: {
     id: 5,
-    type: "choice",
+    type: "text",
     title: "Who else is part of this decision?",
-    cta: "Next",
-    options: [
-      { value: "just-me", label: "It’s just me" },
-      { value: "partner-in", label: "Me and my partner, we’re both in" },
-      { value: "family", label: "Me and my family" },
-      { value: "needs-buy-in", label: "I’d need to get someone else on board" },
-    ],
+    sub: "So the plan is built for your actual household, not just for you.",
+    fieldLabel: "Your situation",
+    placeholder:
+      "For example: it’s just me, or my partner and I are deciding together, or my family’s involved and here’s where they stand.",
+    helper: "A sentence or two is plenty. This stays between us and shapes who the plan covers.",
+    cta: "Continue",
   },
   q6: {
     id: 6,
@@ -514,7 +528,7 @@ const quizSession = useCookie("quiz_session", {
   sameSite: "lax",
 });
 
-const phase = ref("intro"); // intro | questions | loading | ending
+const phase = ref("questions"); // intro | questions | loading | ending
 const stepIdx = ref(0);
 const transitionName = ref("slide-up");
 
@@ -1164,6 +1178,46 @@ function saveVitoContact() {
 .q-loading__sub {
   @include mixins.fz-body($color: var(--gray-5));
   margin: 0;
+}
+.ios-spinner {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  &__blade {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 100%;
+    margin-left: -1.5px;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 28%;
+      border-radius: 3px;
+      background: var(--dark-green);
+    }
+
+    @for $i from 1 through 12 {
+      &:nth-child(#{$i}) {
+        transform: rotate(#{($i - 1) * 30}deg);
+
+        &::before {
+          animation: ios-spinner-fade 1s linear infinite;
+          animation-delay: calc(#{$i - 1} * (1s / 12));
+        }
+      }
+    }
+  }
+}
+
+@keyframes ios-spinner-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
 }
 
 /* ── Questions ─────────────────────────────────────────── */
