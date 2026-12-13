@@ -192,6 +192,19 @@
                 </div>
               </div>
 
+              <!-- ───────────── LOADING RESULTS ───────────── -->
+              <div
+                v-else-if="phase === 'loading'"
+                key="loading"
+                class="q-slide q-slide--loading"
+                role="status"
+                aria-live="polite"
+              >
+                <Loader />
+                <h2 class="q-loading__title">Loading your results…</h2>
+                <p class="q-loading__sub">Reviewing your answers</p>
+              </div>
+
               <!-- ───────────── ENDINGS ───────────── -->
               <div
                 v-else-if="phase === 'ending'"
@@ -345,7 +358,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from "vue";
 import Loader from "../shared/Loader.vue";
 
 // STORES
@@ -367,6 +380,9 @@ const TEXT_MAX = 500;
 // timezone) copy swap from the spec (Phase 2 "shift-aware copy").
 const TIME_BASED_COPY = false;
 const TEST_MODE = ref(false);
+// the loading screen stays at least this long (requests run in parallel)
+const RESULTS_LOADING_MS = 3000;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const VITO_PHONE_DISPLAY = "+1 307 346 3032";
 const VITO_PHONE_E164 = "+13073463032";
@@ -499,7 +515,7 @@ const quizSession = useCookie("quiz_session", {
   sameSite: "lax",
 });
 
-const phase = ref("intro"); // intro | questions | ending
+const phase = ref("intro"); // intro | questions | loading | ending
 const stepIdx = ref(0);
 const transitionName = ref("slide-up");
 
@@ -756,23 +772,37 @@ async function submitContact() {
   advance();
 }
 
-// Q7: last typed gate. Saves the answer, tags the lane, fires the pixel
-// (qualified lane only, once), then shows the ending.
+// Q7: last typed gate. Shows the loading screen, saves the answer, tags the lane,
+// fires the pixel (qualified lane only, once), then shows the ending.
 async function finishApplication() {
+  if (busy.value) return;
   busy.value = true;
+  errorMsg.value = "";
+
+  transitionName.value = "slide-up";
+  phase.value = "loading";
+
   try {
-    if (!TEST_MODE.value) {
-      await updateQuiz("q7");
-      await createLead({ quizCompleted: true });
-    }
+    await Promise.all([
+      (async () => {
+        if (TEST_MODE.value) return;
+        await updateQuiz("q7");
+        await createLead({ quizCompleted: true });
+      })(),
+      sleep(RESULTS_LOADING_MS),
+    ]);
   } catch (err) {
     console.error("Failed to finish application:", err);
+    // back to Q7 with the typed text intact
+    transitionName.value = "slide-down";
+    phase.value = "questions";
+    busy.value = false;
+    await nextTick(); // the phase watcher clears errors, so set it afterwards
     errorMsg.value = "Something went wrong. Please try again.";
     return;
-  } finally {
-    busy.value = false;
   }
 
+  busy.value = false;
   callWhen.value = buildCallPromise();
 
   if (ending.value === "qualified" && !pixelFired.value && !TEST_MODE.value) {
@@ -841,6 +871,38 @@ function saveVitoContact() {
 <style scoped lang="scss">
 @use "/styles/mixins.scss" as mixins;
 
+// Always-visible scrollbar that sits in the modal padding, away from the content.
+// The scroll container is pulled into the padding with a negative margin and
+// gives the same amount back as padding, so the content width does not change.
+@mixin scroll-area {
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-right: calc(var(--scroll-offset) * -1);
+  padding-right: var(--scroll-offset);
+
+  /* WebKit/Blink: a styled scrollbar is always shown, even on macOS */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--light-grey);
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--gray-3);
+    border-radius: 10px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-4);
+  }
+
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gray-3) var(--light-grey);
+  }
+}
+
 .modal {
   width: 100vw;
   height: 100vh;
@@ -859,7 +921,7 @@ function saveVitoContact() {
   border-radius: var(--radius-medium);
   width: clamp(300px, 90vw, 700px);
   max-width: 700px;
-  height: 77vh;
+  height: auto;
   max-height: 90dvh;
   display: flex;
   flex-direction: column;
@@ -963,22 +1025,27 @@ function saveVitoContact() {
 }
 
 .q-modal__body {
+  --scroll-offset: 18px; // how far the scrollbar moves into the right padding
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 28px 30px 30px;
   position: relative;
   overflow: hidden;
 
   @media screen and (max-width: 768px) {
+    --scroll-offset: 14px;
     padding: 25px;
   }
   @media (max-width: 480px) {
+    --scroll-offset: 10px;
     padding: 22px 20px 20px;
   }
 }
 
 .q-slide {
-  height: 100%;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -1000,7 +1067,7 @@ function saveVitoContact() {
 /* ── Intro ─────────────────────────────────────────────── */
 .q-slide--intro {
   justify-content: space-between;
-  overflow-y: auto;
+  @include scroll-area;
 }
 
 .q-intro {
@@ -1059,23 +1126,34 @@ function saveVitoContact() {
   }
 }
 
+/* ── Loading results ───────────────────────────────────── */
+.q-slide--loading {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  min-height: 320px;
+}
+
+.q-loading__title {
+  @include mixins.fz-h3($color: var(--dark-green));
+  font-weight: 500;
+  margin: 12px 0 0;
+}
+
+.q-loading__sub {
+  @include mixins.fz-body($color: var(--gray-5));
+  margin: 0;
+}
+
 /* ── Questions ─────────────────────────────────────────── */
 .q-step {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 2px 6px 16px 2px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gray-3) transparent;
-
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: var(--gray-3);
-    border-radius: 10px;
-  }
+  padding-top: 2px;
+  padding-bottom: 16px;
+  padding-left: 2px;
+  @include scroll-area;
 }
 
 .q-title {
@@ -1098,7 +1176,6 @@ function saveVitoContact() {
 .q-options {
   display: flex;
   flex-direction: column;
-  padding-right: 15px;
   gap: 10px;
 }
 
@@ -1391,25 +1468,16 @@ function saveVitoContact() {
 
 /* ── Endings ───────────────────────────────────────────── */
 .q-end {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 18px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 4px 6px 4px 2px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--gray-3) transparent;
-
-  &::-webkit-scrollbar {
-    width: 5px;
-  }
-  &::-webkit-scrollbar-thumb {
-    background: var(--gray-3);
-    border-radius: 10px;
-  }
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 2px;
+  @include scroll-area;
 }
 
 .q-done-icon {
