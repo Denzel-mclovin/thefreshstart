@@ -42,11 +42,12 @@ export async function sendTelegramMessage(
   text: string,
   options: { button?: TelegramButton } = {},
 ) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatIds = (process.env.TELEGRAM_CHAT_IDS || "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
+    const config = useRuntimeConfig();
+    const token = config.tgBotToken;
+    const chatIds = (config.tgChatId || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
 
   if (!token || !chatIds.length) {
     throw new Error("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_IDS are not configured");
