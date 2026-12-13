@@ -1,9 +1,5 @@
 import { OPTION_LABELS } from "../application";
 
-// .env:
-//   TELEGRAM_BOT_TOKEN=123456:ABC...        (from @BotFather)
-//   TELEGRAM_CHAT_IDS=123456789,-1001234567890   (comma separated: users and/or groups)
-
 function escapeHtml(value: unknown) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -11,7 +7,40 @@ function escapeHtml(value: unknown) {
     .replace(/>/g, "&gt;");
 }
 
-export async function sendTelegramMessage(text: string) {
+type TelegramButton = { text: string; url: string };
+
+async function postToChat(
+  token: string,
+  chatId: string,
+  text: string,
+  button?: TelegramButton,
+) {
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: chatId,
+      text,
+      parse_mode: "HTML",
+      disable_web_page_preview: true,
+      ...(button
+        ? {
+            reply_markup: {
+              inline_keyboard: [[{ text: button.text, url: button.url }]],
+            },
+          }
+        : {}),
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  const data: any = await res.json().catch(() => ({}));
+  return { ok: res.ok && data.ok, description: data.description || res.statusText };
+}
+
+export async function sendTelegramMessage(
+  text: string,
+  options: { button?: TelegramButton } = {},
+) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatIds = (process.env.TELEGRAM_CHAT_IDS || "")
     .split(",")
@@ -24,23 +53,15 @@ export async function sendTelegramMessage(text: string) {
 
   const results = await Promise.allSettled(
     chatIds.map(async (chatId) => {
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text,
-          parse_mode: "HTML",
-          disable_web_page_preview: true,
-        }),
-        signal: AbortSignal.timeout(8000),
-      });
-      const data: any = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        throw new Error(
-          `Telegram ${chatId}: ${data.description || res.statusText}`,
-        );
+      let r = await postToChat(token, chatId, text, options.button);
+
+      // if Telegram rejects the button (e.g. invalid url), the alert must still arrive
+      if (!r.ok && options.button && /button/i.test(r.description)) {
+        const fallback = `${text}\n\n<a href="${escapeHtml(options.button.url)}">${escapeHtml(options.button.text)}</a>`;
+        r = await postToChat(token, chatId, fallback);
       }
+
+      if (!r.ok) throw new Error(`Telegram ${chatId}: ${r.description}`);
     }),
   );
 
@@ -54,9 +75,6 @@ export async function sendTelegramMessage(text: string) {
   }
 }
 
-// Prefilled Calendly link for Vito. Email is prefilled exactly as stored and
-// utm_term carries the session id, so the Calendly webhook finds THIS lead
-// instead of creating a duplicate one.
 function bookingLink(lead: Record<string, any>) {
   const base =
     process.env.CALENDLY_URL || "https://calendly.com/mysty-vis/strategy_session";
@@ -95,7 +113,6 @@ function localTime(timezone?: string | null) {
   }
 }
 
-// Alert for Vito: name, phone, timezone and all 7 answers
 export async function notifyQualifiedLead(lead: Record<string, any>) {
   const label = (key: string, value?: string | null) =>
     value ? OPTION_LABELS[key]?.[value] || value : "—";
@@ -125,9 +142,9 @@ export async function notifyQualifiedLead(lead: Record<string, any>) {
     `<b>7. Why a fit:</b> ${escapeHtml(lead.q7FitStatement || "—")}`,
     "",
     `<b>Source:</b> ${escapeHtml(lead.utmSource || "direct")} / ${escapeHtml(lead.utmCampaign || "—")}`,
-    "",
-    `<a href="${escapeHtml(bookingLink(lead))}">📅 Book the decision call (prefilled)</a>`,
   ].join("\n");
 
-  await sendTelegramMessage(text);
+  await sendTelegramMessage(text, {
+    button: { text: "📅 Book the decision call", url: bookingLink(lead) },
+  });
 }
