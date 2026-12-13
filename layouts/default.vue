@@ -1,10 +1,10 @@
 <template>
   <div class="layout">
-    <Header />
+    <!-- <Header />
     
     <main class="">
       <slot />
-    </main>
+    </main> -->
 
     <ModalsModal>
       <template #default="{ openModal, closeModal }">
@@ -15,11 +15,11 @@
           :closeModal="closeModal"
         />
 
-        
+
       </template>
     </ModalsModal>
 
-    <!-- <Maintenance /> -->
+    <Maintenance />
 
     <Footer />
   </div>
