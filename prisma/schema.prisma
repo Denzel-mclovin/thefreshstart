@@ -233,13 +233,13 @@ model Lead {
   landingPage String?
 
   // APPLICATION "CHANGED FROM QUIZ" (spec 2.2)
-  // financingFlag        Boolean @default(false)
-  // q1RemoteStatus       String?
-  // q2TimeCommitment     String?
-  // q3Autonomy           String?
-  // q4FinancialReadiness String?
-  // q5ConcernCode        String?
-  // q5ConcernFreetext    String?
+  financingFlag        Boolean @default(false)
+  q1RemoteStatus       String?
+  q2TimeCommitment     String?
+  q3Autonomy           String?
+  q4FinancialReadiness String?
+  q5ConcernCode        String?
+  q5ConcernFreetext    String?
 
   applicationVersion   Int       @default(1)
   lane                 String?
