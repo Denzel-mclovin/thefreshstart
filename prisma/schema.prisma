@@ -232,14 +232,24 @@ model Lead {
   referrer    String?
   landingPage String?
 
-  // Quiz (spec 2.2)
-  financingFlag        Boolean @default(false)
-  q1RemoteStatus       String?
-  q2TimeCommitment     String?
-  q3Autonomy           String?
-  q4FinancialReadiness String?
-  q5ConcernCode        String?
-  q5ConcernFreetext    String?
+  // APPLICATION "CHANGED FROM QUIZ" (spec 2.2)
+  // financingFlag        Boolean @default(false)
+  // q1RemoteStatus       String?
+  // q2TimeCommitment     String?
+  // q3Autonomy           String?
+  // q4FinancialReadiness String?
+  // q5ConcernCode        String?
+  // q5ConcernFreetext    String?
+
+  applicationVersion   Int       @default(1)
+  lane                 String?
+  q3Investment         String?
+  q4Timeline           String?
+  q5DecisionMaker      String?
+  q6WorkIncome         String?
+  q7FitStatement       String?
+  breakdownRequestedAt DateTime?
+  qualifiedNotifiedAt  DateTime? 
 
   // Sales status
   status LeadStatus @default(NEW)
@@ -254,6 +264,14 @@ model Lead {
   callOutcomeAt      DateTime?
   closedAt           DateTime?
   refundedAt         DateTime?
+
+    // Consent evidence (TCPA)
+  consentSms           Boolean   @default(false)
+  consentSmsAt         DateTime?
+  consentSmsText       String?
+  consentEmail         Boolean   @default(false)
+  consentIp            String?
+  consentUserAgent     String?
 
   // ActiveCampaign
   activeCampaignContactId String?
@@ -275,6 +293,7 @@ model Lead {
   @@index([closedAt])
   @@index([metaCampaignId])
   @@index([metaAdId])
+  @@index([lane])
   @@map("leads")
 }
 
@@ -367,6 +386,7 @@ model QuizAnswer {
   questionId Int
   question   String
   answer     String
+  questionKey String?   // work_situation | investment | timeline | decision_maker | work_income | fit_statement
 
   @@unique([leadId, questionId])
   @@map("answers")
@@ -490,6 +510,7 @@ enum LeadStatus {
   SHOWED_NO_CLOSE
   UNQUALIFIED_ON_CALL
   CLOSED_WON
+  LONG_RUNWAY
 }
 
 enum Status {

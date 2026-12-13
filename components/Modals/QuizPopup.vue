@@ -1083,6 +1083,7 @@ function saveVitoContact() {
 .q-options {
   display: flex;
   flex-direction: column;
+  padding-right: 15px;
   gap: 10px;
 }
 
