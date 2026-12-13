@@ -54,7 +54,6 @@
 
           <div class="q-modal__body">
             <transition :name="transitionName" mode="out-in">
-              <!-- ───────────── INTRO ───────────── -->
               <div
                 v-if="phase === 'intro'"
                 key="intro"
@@ -74,8 +73,6 @@
                 </div>
                 <p class="q-disclaimer">{{ DISCLAIMER }}</p>
               </div>
-
-              <!-- ───────────── QUESTIONS ───────────── -->
               <div
                 v-else-if="phase === 'questions'"
                 :key="currentKey"
@@ -86,8 +83,6 @@
                 <div class="q-step">
                   <h2 class="q-title">{{ cur.title }}</h2>
                   <p v-if="cur.sub" class="q-hint">{{ cur.sub }}</p>
-
-                  <!-- multiple choice -->
                   <div
                     v-if="cur.type === 'choice'"
                     class="q-options"
@@ -111,7 +106,6 @@
                     </button>
                   </div>
 
-                  <!-- contact (Q2) -->
                   <div v-else-if="cur.type === 'contact'" class="q-details">
                     <div class="q-field">
                       <label for="f-first">First name</label>
@@ -151,8 +145,6 @@
                       <span>{{ TCPA_TEXT }}</span>
                     </label>
                   </div>
-
-                  <!-- typed answer -->
                   <div v-else-if="cur.type === 'text'" class="q-field">
                     <label
                       :for="`f-${currentKey}`"
@@ -191,8 +183,6 @@
                   </button>
                 </div>
               </div>
-
-              <!-- ───────────── LOADING RESULTS ───────────── -->
               <div
                 v-else-if="phase === 'loading'"
                 key="loading"
@@ -204,15 +194,12 @@
                 <h2 class="q-loading__title">Loading your results…</h2>
                 <p class="q-loading__sub">Reviewing your answers</p>
               </div>
-
-              <!-- ───────────── ENDINGS ───────────── -->
               <div
                 v-else-if="phase === 'ending'"
                 :key="`end-${ending}`"
                 class="q-slide"
               >
                 <div class="q-end">
-                  <!-- A. Qualified -->
                   <template v-if="ending === 'qualified'">
                     <div class="q-done-icon">
                       <svg viewBox="0 0 27 19" fill="none">
@@ -275,8 +262,6 @@
                       </p>
                     </div>
                   </template>
-
-                  <!-- B. Long runway -->
                   <template v-else-if="ending === 'long-runway'">
                     <div class="q-done-icon">
                       <svg viewBox="0 0 27 19" fill="none">
@@ -300,8 +285,6 @@
                     </div>
                     <p class="q-end__close-note">You can close this window.</p>
                   </template>
-
-                  <!-- C. Disqualified -->
                   <template v-else>
                     <h2 class="q-end__title">Your application is in.</h2>
                     <div class="q-end__body">
@@ -369,18 +352,14 @@ import { useAttribution } from "../../composables/useAttribution.js";
 
 const modalStore = useModalStore();
 
-// kept so the parent can keep passing v-model without warnings
 defineProps({ modelValue: { type: Boolean, default: true } });
 defineEmits(["update:modelValue"]);
 
 // ─── Config ────────────────────────────────────────────────────────────────
 const TOTAL_STEPS = 7;
 const TEXT_MAX = 500;
-// Phase 1: one static call promise. Flip to true for the 9am–9pm (lead's
-// timezone) copy swap from the spec (Phase 2 "shift-aware copy").
 const TIME_BASED_COPY = false;
 const TEST_MODE = ref(false);
-// the loading screen stays at least this long (requests run in parallel)
 const RESULTS_LOADING_MS = 3000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -402,8 +381,6 @@ const EMAIL_CONSENT =
 const TCPA_TEXT =
   "I agree to receive calls and texts about my application. Reply STOP to opt out anytime.";
 
-// Step order. "contact" is Q2 and is saved through /api/lead/create,
-// every other step is saved through /api/quiz.
 const STEP_KEYS = ["q1", "contact", "q3", "q4", "q5", "q6", "q7"];
 
 const QUESTIONS = {
@@ -485,7 +462,6 @@ const QUESTIONS = {
   },
 };
 
-// stable keys, the server maps answers by key (not by question number)
 const QUESTION_KEYS = {
   q1: "work_situation",
   q3: "investment",
@@ -495,7 +471,6 @@ const QUESTION_KEYS = {
   q7: "fit_statement",
 };
 
-// text stored next to each answer in /api/quiz
 const QUESTION_TEXT = {
   q1: QUESTIONS.q1.title,
   q3: QUESTIONS.q3.title,
@@ -549,7 +524,6 @@ function optionOf(key) {
   return QUESTIONS[key].options.find((o) => o.value === a.value[key]);
 }
 
-// Routing. DQ wins over "later timeline". Both DQ reasons -> dq-remote.
 const lane = computed(() => {
   if (!optionOf("q1")?.remote) return "dq-remote";
   if (!optionOf("q3")?.ok) return "dq-money";
@@ -650,8 +624,6 @@ async function onNext() {
 }
 
 // ─── Saving ────────────────────────────────────────────────────────────────
-// Q1 is held locally until the contact exists (Q2 submit), then flushed.
-// From Q3 on every answer is written on its own submit.
 async function saveAnswer(key) {
   if (TEST_MODE.value) return;
   if (key === "q1" && !leadCreated.value) return;
@@ -697,7 +669,6 @@ async function createLead(extra = {}) {
       userEmail: contact.value.email.trim(),
       timezone,
       sessionId: quizSession.value,
-      // Q7 (fit statement) goes into the CRM note field
       quizComment: a.value.q7.trim(),
       consentEmail: true,
       consentSms: consent.value.sms,
@@ -709,14 +680,12 @@ async function createLead(extra = {}) {
     },
   });
 
-  // the server is the source of truth for the session (repeat application by the same email)
   if (leadResult?.sessionId) quizSession.value = leadResult.sessionId;
 
   leadCreated.value = true;
   return leadResult;
 }
 
-// Q2: contact is written to the CRM right here, not at the end.
 async function submitContact() {
   errorMsg.value = "";
   const firstName = contact.value.firstName.trim();
@@ -751,7 +720,6 @@ async function submitContact() {
         lastContactSig.value = sig;
       }
 
-      // the contact exists now, so flush Q1
       if (!earlyAnswersSent.value) {
         try {
           await updateQuiz("q1");
@@ -772,8 +740,6 @@ async function submitContact() {
   advance();
 }
 
-// Q7: last typed gate. Shows the loading screen, saves the answer, tags the lane,
-// fires the pixel (qualified lane only, once), then shows the ending.
 async function finishApplication() {
   if (busy.value) return;
   busy.value = true;
@@ -793,11 +759,10 @@ async function finishApplication() {
     ]);
   } catch (err) {
     console.error("Failed to finish application:", err);
-    // back to Q7 with the typed text intact
     transitionName.value = "slide-down";
     phase.value = "questions";
     busy.value = false;
-    await nextTick(); // the phase watcher clears errors, so set it afterwards
+    await nextTick();
     errorMsg.value = "Something went wrong. Please try again.";
     return;
   }
@@ -823,13 +788,12 @@ function buildCallPromise() {
   if (!TIME_BASED_COPY) {
     return "within a few minutes, or first thing in the morning if it’s late";
   }
-  const hour = new Date().getHours(); // browser time = lead's local time
+  const hour = new Date().getHours();
   return hour >= 9 && hour < 21
     ? "within the next few minutes"
     : "first thing tomorrow morning";
 }
 
-// DQ ending button
 async function requestBreakdown() {
   if (requestingBreakdown.value || breakdownSent.value) return;
   errorMsg.value = "";
@@ -845,7 +809,6 @@ async function requestBreakdown() {
   }
 }
 
-// "Save Vito's contact" -> downloads a .vcf
 function saveVitoContact() {
   const vcf = [
     "BEGIN:VCARD",
@@ -871,16 +834,12 @@ function saveVitoContact() {
 <style scoped lang="scss">
 @use "/styles/mixins.scss" as mixins;
 
-// Always-visible scrollbar that sits in the modal padding, away from the content.
-// The scroll container is pulled into the padding with a negative margin and
-// gives the same amount back as padding, so the content width does not change.
 @mixin scroll-area {
   overflow-y: auto;
   overflow-x: hidden;
   margin-right: calc(var(--scroll-offset) * -1);
   padding-right: var(--scroll-offset);
 
-  /* WebKit/Blink: a styled scrollbar is always shown, even on macOS */
   &::-webkit-scrollbar {
     width: 6px;
   }
@@ -896,7 +855,6 @@ function saveVitoContact() {
     background: var(--gray-4);
   }
 
-  /* Firefox */
   @supports not selector(::-webkit-scrollbar) {
     scrollbar-width: thin;
     scrollbar-color: var(--gray-3) var(--light-grey);
@@ -1025,7 +983,7 @@ function saveVitoContact() {
 }
 
 .q-modal__body {
-  --scroll-offset: 18px; // how far the scrollbar moves into the right padding
+  --scroll-offset: 18px;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -1064,7 +1022,6 @@ function saveVitoContact() {
   z-index: 10;
 }
 
-/* ── Intro ─────────────────────────────────────────────── */
 .q-slide--intro {
   justify-content: space-between;
   @include scroll-area;
@@ -1126,7 +1083,6 @@ function saveVitoContact() {
   }
 }
 
-/* ── Loading results ───────────────────────────────────── */
 .q-slide--loading {
   align-items: center;
   justify-content: center;
@@ -1146,7 +1102,6 @@ function saveVitoContact() {
   margin: 0;
 }
 
-/* ── Questions ─────────────────────────────────────────── */
 .q-step {
   flex: 1 1 auto;
   min-height: 0;
@@ -1427,7 +1382,6 @@ function saveVitoContact() {
   }
 }
 
-/* ── Buttons shared by intro / endings ─────────────────── */
 .q-btn-dark {
   background: var(--dark-green);
   color: #ffffff;
@@ -1466,7 +1420,6 @@ function saveVitoContact() {
   gap: 8px;
 }
 
-/* ── Endings ───────────────────────────────────────────── */
 .q-end {
   flex: 1 1 auto;
   min-height: 0;
@@ -1576,7 +1529,6 @@ function saveVitoContact() {
   color: var(--gray-5);
 }
 
-/* ── Errors / transitions ──────────────────────────────── */
 .q-inline-error {
   font-size: 13px;
   margin: 0;
