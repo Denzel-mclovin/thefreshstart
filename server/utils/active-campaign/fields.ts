@@ -27,6 +27,6 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   WORK_INCOME: "64",
   FIT_STATEMENT: "65",
   LANE: "66",
-  SMS_CONSENT: "67",
+  SMS_CONSENT: "68",
 
 };
