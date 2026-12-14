@@ -286,6 +286,8 @@ type ContactData = {
   landingPage?: string;
   scheduledACall?: string;
   missedACall?: string;
+  lastSeen?: string;
+  completed?: "YES" | "NO";
 };
 
 const isValidEmail = (email: string) => {
@@ -334,6 +336,14 @@ const buildFieldValues = (data: ContactData) => {
     [ACTIVE_CAMPAIGN_FIELDS.LANDING_PAGE, data.landingPage],
     [ACTIVE_CAMPAIGN_FIELDS.SCHEDULED_A_CALL, data.scheduledACall],
     [ACTIVE_CAMPAIGN_FIELDS.MISSED_A_CALL, data.missedACall],
+    [
+      ACTIVE_CAMPAIGN_FIELDS.COMPLETED,
+      data.completed,
+    ],
+    [
+      ACTIVE_CAMPAIGN_FIELDS.LAST_SEEN,
+      data.lastSeen,
+    ],
   ];
 
   return fields
@@ -456,14 +466,43 @@ export const createOrUpdateContact = async (data: ContactData) => {
   return await syncContact(data);
 };
 
+// export const syncContactWithDefaults = async (data: ContactData) => {
+//   if (!isValidEmail(data.email)) {
+//     throw new Error("Invalid email");
+//   }
+
+//   const { scheduledACall: _ignored, ...rest } = data;
+
+//   let isNew = false;
+//   try {
+//     const existing = await findContactByEmail(data.email);
+//     isNew = !existing;
+//   } catch (err) {
+//     console.error("AC contact lookup failed:", err);
+//   }
+
+//   return syncContact({
+//     ...rest,
+//     ...(isNew ? { scheduledACall: "NO", missedACall: "NO"  } : {}),
+//   });
+// };
+
+// ─── Tags ──────────────────────────────────────────────────────────────────
+
+
 export const syncContactWithDefaults = async (data: ContactData) => {
   if (!isValidEmail(data.email)) {
     throw new Error("Invalid email");
   }
 
-  const { scheduledACall: _ignored, ...rest } = data;
+  const {
+    scheduledACall: _ignored,
+    lastSeen,
+    ...rest
+  } = data;
 
   let isNew = false;
+
   try {
     const existing = await findContactByEmail(data.email);
     isNew = !existing;
@@ -471,13 +510,25 @@ export const syncContactWithDefaults = async (data: ContactData) => {
     console.error("AC contact lookup failed:", err);
   }
 
-  return syncContact({
+  const contact = await syncContact({
     ...rest,
-    ...(isNew ? { scheduledACall: "NO", missedACall: "NO"  } : {}),
+    ...(isNew
+      ? { scheduledACall: "NO", missedACall: "NO" }
+      : {}),
   });
+
+  if (!contact?.id) {
+    throw new Error("ActiveCampaign contact sync returned no contact ID");
+  }
+
+  if (lastSeen !== undefined) {
+    await updateContact(contact.id, { lastSeen });
+  }
+
+  return contact;
 };
 
-// ─── Tags ──────────────────────────────────────────────────────────────────
+
 const tagIdCache = new Map<string, string>();
 
 async function getOrCreateTagId(name: string): Promise<string> {

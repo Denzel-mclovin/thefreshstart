@@ -29,5 +29,7 @@ export const ACTIVE_CAMPAIGN_FIELDS = {
   FIT_STATEMENT: "65",
   LANE: "66",
   SMS_CONSENT: "68",
+  LAST_SEEN: "69",
+  COMPLETED: "70",
 
 };
