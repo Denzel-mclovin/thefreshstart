@@ -381,7 +381,7 @@ const TOTAL_STEPS = 7;
 const TEXT_MAX = 500;
 // 9am–9pm (lead's timezone) call-promise swap.
 const TIME_BASED_COPY = true;
-const TEST_MODE = ref(false);
+const TEST_MODE = ref(true);
 // the loading screen stays at least this long (requests run in parallel)
 const RESULTS_LOADING_MS = 3000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -391,7 +391,7 @@ const VITO_PHONE_E164 = "+13073463032";
 
 const INTRO = {
   title: "Fresh Start Qualification Assessment",
-  body: "We review every application and speak with a limited number of people each week. It takes about four minutes. Answer honestly, vague answers get declined.",
+  body: "We review every application and speak with a limited number of people each week. It takes about two minutes. Answer honestly, vague answers get declined.",
   pull: "Qualified applicants get a personalized relocation breakdown and a call with a specialist who shows them how the Foreign Earned Income Exclusion and cost-of-living arbitrage can legally reduce what they pay.",
   button: "Start My Application",
 };
@@ -418,7 +418,7 @@ const QUESTIONS = {
       { value: "remote-employee", label: "I work fully remote for a US employer", remote: true },
       { value: "self-employed", label: "I’m self-employed and can work from anywhere", remote: true },
       { value: "location-tied", label: "My job is tied to a location, but I could go remote with the right setup", remote: false },
-      { value: "between-jobs", label: "I’m between jobs right now", remote: false },
+      { value: "between-jobs", label: "I'm looking for my next career opportunity", remote: false },
     ],
   },
   contact: {
@@ -1113,7 +1113,7 @@ function saveVitoContact() {
 
 .q-intro__title {
   @include mixins.fz-h3($color: var(--dark-green));
-  font-size: clamp(30px, 6vw, 44px);
+  font-size: clamp(30px, 6vw, 33px);
   line-height: 1.1;
   font-weight: 700;
   margin: 0;
@@ -1274,12 +1274,10 @@ function saveVitoContact() {
   }
 
   &:hover {
-    border-color: var(--dark-green);
     background: rgba(0, 51, 35, 0.03);
   }
 
   &.active {
-    border-color: var(--dark-green);
     background: rgba(0, 51, 35, 0.05);
   }
 }
