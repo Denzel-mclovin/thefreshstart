@@ -381,7 +381,7 @@ const TOTAL_STEPS = 7;
 const TEXT_MAX = 500;
 // 9am–9pm (lead's timezone) call-promise swap.
 const TIME_BASED_COPY = true;
-const TEST_MODE = ref(true);
+const TEST_MODE = ref(false);
 // the loading screen stays at least this long (requests run in parallel)
 const RESULTS_LOADING_MS = 3000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
