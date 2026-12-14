@@ -520,7 +520,6 @@ const QUESTION_TEXT = {
 
 // ─── State ─────────────────────────────────────────────────────────────────
 const { attribution } = useAttribution();
-const { trackLead } = useMetaTracking();
 
 const quizSession = useCookie("quiz_session", {
   default: () => null,
@@ -666,10 +665,8 @@ async function onNext() {
   }
 
   // Q1 options 3/4 and Q3 "couldn't cover it" end the application here
-  // const opt = key === "q1" || key === "q3" ? optionOf(key) : null;
-  // if (opt && (opt.remote === false || opt.ok === false)) return disqualify();
-  const canDisqualify = key === "q3" || (key === "q1" && leadCreated.value);
-  if (canDisqualify && isDisqualified(key)) return disqualify();
+  const opt = key === "q1" || key === "q3" ? optionOf(key) : null;
+  if (opt && (opt.remote === false || opt.ok === false)) return disqualify();
   advance();
 }
 
@@ -832,15 +829,37 @@ async function finishApplication() {
   if (ending.value === "qualified" && !eventSent.value && !TEST_MODE.value) {
     eventSent.value = "1";
     const codes = { cash: "A", depends: "B", finance: "C" };
-    trackLead({
+    sendQualifiedEvent({
       q4FinancialReadiness: codes[a.value.q3] || a.value.q3,
       financingFlag: a.value.q3 === "finance",
-      email: contact.value.email.trim(),
-    }).catch(console.error);
+    });
   }
 
   transitionName.value = "slide-up";
   phase.value = "ending";
+}
+
+// Custom event from browser and server; the shared eventId lets Meta dedupe
+function sendQualifiedEvent(customData) {
+  const eventName = "quiz_qualified";
+  const eventId = crypto.randomUUID();
+
+  window.fbq?.("trackCustom", eventName, customData, { eventID: eventId });
+
+  $fetch("/api/meta/capi", {
+    method: "POST",
+    body: {
+      eventName,
+      eventId,
+      customData,
+      eventSourceUrl: window.location.href,
+      email: contact.value.email.trim(),
+      phone: contact.value.phone,
+      firstName: contact.value.firstName,
+      fbp: useCookie("_fbp").value,
+      fbc: useCookie("_fbc").value,
+    },
+  }).catch(console.error);
 }
 
 // Early DQ: no tracking calls on this path
