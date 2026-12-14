@@ -1,84 +1,78 @@
+
 <template>
   <section class="before-talk">
     <div class="before-talk__container">
       <h2 class="before-talk__title">
-        Two things before we talk:
+        Three things before we talk
       </h2>
 
       <div class="before-talk__grid">
+        <!-- Item 1 -->
         <article class="card">
           <span class="card__number">1</span>
 
-          <div class="card__text">
-            The calendar invite comes from an address Gmail hasn't seen before, so it'll show "unknown sender" at the top. That's us. When it arrives, open it and press "I know this sender," then accept the invite. That's what puts the call on your calendar and makes sure the reminders actually reach you.
-          </div>
+          <p class="card__text">
+            Vito mentioned this on the call. When the invite email arrives,
+            Gmail shows a banner at the top that says 'This event isn't in
+            your calendar yet.' Tap 'Add to calendar' and the call lands on
+            your calendar, plus every future invite from us adds automatically.
+            If you already did it, you're set.
+          </p>
 
           <div class="card__image">
-            <NuxtImg src="/img/confirmation-page.png" alt="Calendar invite example" width="400" height="300" />
+            <NuxtImg
+              src="/img/confirmation-page.png"
+              alt="Calendar invite example"
+              width="400"
+              height="300"
+            />
           </div>
         </article>
 
+        <!-- Item 2 -->
         <article class="card">
           <span class="card__number">2</span>
-          <p class="card__text">Save Vito's contact so his call shows up as a name instead of a stranger's number.</p>
+
+          <p class="card__text">
+            If you haven't saved Vito's contact yet, one tap below and his
+            calls show up as a name instead of a stranger's number.
+            If you already did it after your application, you're set.
+          </p>
 
           <div class="card__buttons">
-            <a class="calendar-btn" href="/vito.vcf" target="_blank" rel="noopener noreferrer">
-              <svg
-                class="calendar-btn__icon calendar-btn__icon--google"
-                width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="5" width="18" height="16" rx="3" />
-                <path d="M3 10h18M8 3v4M16 3v4" />
-                <path d="M12 13.5v4M11 14.5l1-1" />
-              </svg>
-              <span>Google</span>
-            </a>
-
-            <a class="calendar-btn" href="/vito.vcf" target="_blank" rel="noopener noreferrer">
-              <svg
-                class="calendar-btn__icon"
-                width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M16.5 12.8c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.1-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.3Z" />
-                <path d="M14.5 5.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z" />
-              </svg>
-              <span>Apple</span>
-            </a>
-
-            <a class="calendar-btn" href="/vito.vcf" target="_blank" rel="noopener noreferrer">
-              <svg
-                class="calendar-btn__icon calendar-btn__icon--outlook"
-                width="24" height="24" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="5" width="18" height="16" rx="3" />
-                <path d="M3 10h18M8 3v4M16 3v4" />
-                <path d="M12 13.5v4M11 14.5l1-1" />
-              </svg>
-              <span>Outlook</span>
+            <a
+              class="calendar-btn"
+              href="/vito.vcf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Save Vito's Contact
             </a>
           </div>
         </article>
 
-        <article class="card card--full">
-          <h3 class="card__title">Write down your three real hesitations.</h3>
-          <p class="card__text">
-            Before the call, write down your three real hesitations. Not the logistics you could Google. The real ones, the ones you'd rather not say out loud. Put the hardest one first. We go through them in order, and Vito will tell you straight which are real problems and which are noise.
-          </p>
+        <!-- Item 3 -->
+        <article class="card card--full card--hesitations">
+          <span class="card__number">3</span>
+
+          <div class="card__content">
+            <h3 class="card__title">
+              Write down your three real hesitations.
+            </h3>
+
+            <p class="card__text">
+              Not the logistics you could Google. The real ones, the ones
+              you'd rather not say out loud. Put the hardest one first.
+              We go through them in order, and Vito will tell you straight
+              which are real problems and which are noise.
+            </p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 </template>
+
 
 <script setup>
 
@@ -123,12 +117,15 @@
   border: 1px solid var(--gray-2);
   border-radius: var(--radius-medium);
 
-  &--full {
-    grid-column: span 2;
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
 
-    @media screen and (max-width: 768px) {
-      grid-column: span 1;
-    }
+  &--hesitations {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
   }
 
   &__number {
@@ -145,9 +142,12 @@
   }
 
   &__title {
-    @include mixins.fz-h5(var(--font-aeonik, sans-serif), clamp(1rem, 3vw, 1.25rem), var(--dark-green));
-    margin: 0;
-    margin-top: 8px;
+    @include mixins.fz-h5(
+      var(--font-aeonik, sans-serif),
+      clamp(1rem, 3vw, 1.25rem),
+      var(--dark-green)
+    );
+    margin: 0 0 16px;
   }
 
   &__text {
@@ -157,14 +157,9 @@
 
   &__buttons {
     display: flex;
-    flex-wrap: wrap;
     width: 100%;
     align-items: center;
     gap: 8px;
-
-    a {
-      flex: 1 1 auto;
-    }
   }
 
   &__image {
@@ -183,27 +178,20 @@
 }
 
 .calendar-btn {
-  @include mixins.button-outline(var(--soft-white), var(--font-aeonik, sans-serif), 16px);
+  @include mixins.button-outline(
+    var(--soft-white),
+    var(--font-aeonik, sans-serif),
+    16px
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   padding: 12px 16px;
   border-radius: var(--radius-small);
   text-decoration: none;
   color: var(--dark-green);
-
-  &__icon {
-    flex-shrink: 0;
-
-    &--google {
-      color: var(--danger);
-    }
-
-    &--outlook {
-      color: #3b82f6;
-    }
-  }
-
-  @media screen and (max-width: 480px) {
-    padding: 10px 14px;
-    flex: 1 1 auto;
-  }
+  text-align: center;
 }
 </style>
