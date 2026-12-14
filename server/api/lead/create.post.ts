@@ -375,6 +375,7 @@ export default defineEventHandler(async (event) => {
         lastStep: 0,
         quizComment: "UNDEFINED",
         quizAttempts: { increment: 1 },
+        qualifiedNotifiedAt: null,
         // lane / status stay until the new result overwrites them
       });
     }
