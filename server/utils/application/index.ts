@@ -54,14 +54,28 @@ export const FINANCIAL_CODE: Record<string, "A" | "B" | "C" | "D"> = {
   "cannot-cover": "D",
 };
 
+// export function computeLane(a: {
+//   q1?: string | null;
+//   q3?: string | null;
+//   q4?: string | null;
+// }): Lane | null {
+//   if (!a.q1 || !a.q3 || !a.q4) return null;
+//   if (!REMOTE_OK.has(a.q1)) return "dq-remote"; // also wins when money fails too
+//   if (a.q3 === "cannot-cover") return "dq-money";
+//   if (!TIMELINE_READY.has(a.q4)) return "app-long-runway";
+//   return "app-qualified";
+// }
+
 export function computeLane(a: {
   q1?: string | null;
   q3?: string | null;
   q4?: string | null;
 }): Lane | null {
-  if (!a.q1 || !a.q3 || !a.q4) return null;
-  if (!REMOTE_OK.has(a.q1)) return "dq-remote"; // also wins when money fails too
+  if (!a.q1) return null;
+  if (!REMOTE_OK.has(a.q1)) return "dq-remote"; // остальные ответы не нужны
+  if (!a.q3) return null;
   if (a.q3 === "cannot-cover") return "dq-money";
+  if (!a.q4) return null;
   if (!TIMELINE_READY.has(a.q4)) return "app-long-runway";
   return "app-qualified";
 }
