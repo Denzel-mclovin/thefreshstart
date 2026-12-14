@@ -642,6 +642,11 @@ function back() {
   }
 }
 
+function isDisqualified(key) {
+  const opt = optionOf(key);
+  return opt?.remote === false || opt?.ok === false;
+}
+
 async function onNext() {
   if (busy.value || !canNext.value) return;
   const key = currentKey.value;
@@ -661,8 +666,10 @@ async function onNext() {
   }
 
   // Q1 options 3/4 and Q3 "couldn't cover it" end the application here
-  const opt = key === "q1" || key === "q3" ? optionOf(key) : null;
-  if (opt && (opt.remote === false || opt.ok === false)) return disqualify();
+  // const opt = key === "q1" || key === "q3" ? optionOf(key) : null;
+  // if (opt && (opt.remote === false || opt.ok === false)) return disqualify();
+  const canDisqualify = key === "q3" || (key === "q1" && leadCreated.value);
+  if (canDisqualify && isDisqualified(key)) return disqualify();
   advance();
 }
 
@@ -785,7 +792,7 @@ async function submitContact() {
   } finally {
     busy.value = false;
   }
-
+  if (isDisqualified("q1")) return disqualify();
   advance();
 }
 
