@@ -484,6 +484,14 @@ export default defineEventHandler(async (event) => {
           fbp: ac.fbp,
           referrer: ac.referrer,
           landingPage: ac.landingPage,
+          completed: isFinal
+            ? "YES"
+            : isContactSubmit
+              ? "NO"
+              : undefined,
+          lastSeen: isFinal
+            ? new Date().toISOString()
+            : undefined,
         });
 
         if (!contact?.id) return;
