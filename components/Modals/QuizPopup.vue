@@ -540,11 +540,7 @@ const errorMsg = ref("");
 const leadCreated = ref(false);
 const earlyAnswersSent = ref(false);
 const lastContactSig = ref("");
-const eventSent = useCookie("application_event_sent", {
-  default: () => null,
-  maxAge: 60 * 60 * 24 * 365,
-  sameSite: "lax",
-});
+const eventSent = ref(false);
 const requestingBreakdown = ref(false);
 const breakdownSent = ref(false);
 const callWhen = ref("");
@@ -827,7 +823,7 @@ async function finishApplication() {
   callWhen.value = buildCallPromise();
 
   if (ending.value === "qualified" && !eventSent.value && !TEST_MODE.value) {
-    eventSent.value = "1";
+    eventSent.value = true;
     const codes = { cash: "A", depends: "B", finance: "C" };
     sendQualifiedEvent({
       q4FinancialReadiness: codes[a.value.q3] || a.value.q3,
