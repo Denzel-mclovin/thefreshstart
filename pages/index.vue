@@ -1,12 +1,14 @@
 <template>
   <div class="page">
     <Hero />
-    <VideoComponent :hero-video="true" src="https://fast.wistia.com/embed/mi2sa50wnp.js" media-id="mi2sa50wnp"/>
+    <VideoComponent :hero-video="true" src="https://fast.wistia.com/embed/o9tcwozcfp.js" media-id="o9tcwozcfp"/>
     <Options />
     <VideosSection />
     <Results />
     <Faq />
   </div>
+  <!-- https://fast.wistia.com/embed/mi2sa50wnp.js -->
+  <!-- https://fast.wistia.com/embed/o9tcwozcfp.js -->
 </template>
 
 <script setup>
