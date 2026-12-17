@@ -214,8 +214,7 @@
                 :key="`end-${ending}`"
                 class="q-slide"
               >
-                <div class="q-end">
-                  <!-- A. Qualified -->
+                <!-- <div class="q-end">
                   <template v-if="ending === 'qualified'">
                     <div class="q-done-icon">
                       <svg viewBox="0 0 27 19" fill="none">
@@ -279,7 +278,6 @@
                     </div>
                   </template>
 
-                  <!-- B. Long runway -->
                   <template v-else-if="ending === 'long-runway'">
                     <div class="q-done-icon">
                       <svg viewBox="0 0 27 19" fill="none">
@@ -304,7 +302,6 @@
                     <p class="q-end__close-note">You can close this window.</p>
                   </template>
 
-                  <!-- C. Disqualified -->
                   <template v-else>
                     <h2 class="q-end__title">Your application is in.</h2>
                     <div class="q-end__body">
@@ -347,6 +344,159 @@
                             : "Send My Breakdown"
                       }}
                     </button>
+                  </template>
+
+                  <p class="q-disclaimer q-disclaimer--end">{{ DISCLAIMER }}</p>
+                </div> -->
+
+                <div class="q-end">
+                  <!-- A. Qualified -->
+                  <template v-if="ending === 'qualified'">
+                    <div class="q-done-icon">
+                      <svg viewBox="0 0 27 19" fill="none">
+                        <path
+                          d="M1 9.33333L9.33333 17.6667L26 1"
+                          stroke="#F9F9F9"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <h2 class="q-end__title">Your application is in.</h2>
+
+                    <div class="q-call-card">
+                      <span class="q-call-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span class="q-call-card__text">
+                        <span class="q-call-card__label">Vito will call from</span>
+                        <strong>{{ VITO_PHONE_DISPLAY }}</strong>
+                      </span>
+                    </div>
+
+                    <button
+                      class="q-btn-primary"
+                      type="button"
+                      @click="saveVitoContact()"
+                    >
+                      Save Vito’s contact
+                    </button>
+
+                    <div class="q-end__body">
+                      <p>
+                        Thanks for filling this out honestly. Based on your
+                        answers, you’re a fit for what we do, and the next step
+                        is a short call with Vito, our relocation specialist.
+                        He’s reviewing your application now and will call you
+                        <strong style="font-weight: 700">{{ callWhen }}</strong
+                        >, from {{ VITO_PHONE_DISPLAY }}, so keep your phone
+                        close.
+                      </p>
+                      <p>
+                        On that call he’ll walk you through your personalized
+                        breakdown, your income, your remote setup, what your
+                        monthly life actually costs in Mexico, and if it makes
+                        sense, he’ll get your decision call on the calendar.
+                      </p>
+                      <p>
+                        The program is $3,000 for a 90-day engagement, and the
+                        decision call is where that gets decided. Come ready to
+                        make the call, not just take one.
+                      </p>
+                    </div>
+
+                    <p class="q-end__note">
+                      our breakdown hits your inbox within about 30 minutes.
+                      When it arrives, if it’s not in your Primary tab, check
+                      Promotions and drag it over so nothing from us gets lost.
+                    </p>
+                  </template>
+
+                  <!-- B. Long runway -->
+                  <template v-else-if="ending === 'long-runway'">
+                    <div class="q-done-icon">
+                      <svg viewBox="0 0 27 19" fill="none">
+                        <path
+                          d="M1 9.33333L9.33333 17.6667L26 1"
+                          stroke="#F9F9F9"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <h2 class="q-end__title">Your application is in.</h2>
+                    <div class="q-end__body">
+                      <p>
+                        You’re qualified, your timeline just says later, so
+                        we’ll stay in touch and Vito will reach out when you’re
+                        closer.
+                      </p>
+                    </div>
+                    <p class="q-end__note">
+                      Your breakdown is in your inbox now. If you don’t see it,
+                      check Promotions and drag it to Primary so the rest of the
+                      series reaches you.
+                    </p>
+                    <p class="q-end__close-note">You can close this window.</p>
+                  </template>
+
+                  <!-- C. Not a fit -->
+                  <template v-else>
+                    <h2 class="q-end__title">Your application is in.</h2>
+                    <div class="q-end__body">
+                      <p>
+                        Thanks for filling this out honestly. Based on your
+                        answers, you’re not a fit for the Fresh Start program
+                        right now.
+                      </p>
+                      <p>
+                        The program is built for people who already earn
+                        remotely and are ready to move within the next few
+                        months.
+                      </p>
+                      <p>
+                        Your personalized breakdown is still yours. We have
+                        built it from your personal answers, just tell us where
+                        to send it.
+                      </p>
+                      <p>
+                        Most people who aren’t ready today are ready in six
+                        months. The gap is usually one thing: the remote income,
+                        the savings, or the timing.
+                      </p>
+                      <p>
+                        If that’s you, stay on the list, and when your situation
+                        shifts, you can reapply again.
+                      </p>
+                    </div>
+                    <button
+                      class="q-btn-dark"
+                      type="button"
+                      :disabled="requestingBreakdown || breakdownSent"
+                      @click="requestBreakdown()"
+                    >
+                      {{
+                        breakdownSent
+                          ? "Breakdown sent. Check your inbox"
+                          : requestingBreakdown
+                            ? "Sending…"
+                            : "Send My Breakdown"
+                      }}
+                    </button>
+                    <p class="q-end__note">
+                      Your breakdown will be sent to your inbox. If you don’t
+                      see it, check Promotions and drag it to Primary so the
+                      rest of the series reaches you.
+                    </p>
                   </template>
 
                   <p class="q-disclaimer q-disclaimer--end">{{ DISCLAIMER }}</p>
@@ -737,14 +887,12 @@ async function createLead(extra = {}) {
     },
   });
 
-  // the server is the source of truth for the session (repeat application by the same email)
   if (leadResult?.sessionId) quizSession.value = leadResult.sessionId;
 
   leadCreated.value = true;
   return leadResult;
 }
 
-// Q2: contact is written to the CRM right here, not at the end.
 async function submitContact() {
   errorMsg.value = "";
   const firstName = contact.value.firstName.trim();
@@ -798,6 +946,36 @@ async function submitContact() {
   }
   if (isDisqualified("q1")) return disqualify();
   advance();
+}
+
+// function buildCallPromise() {
+//   if (!TIME_BASED_COPY) {
+//     return "within a few minutes, or first thing in the morning if it’s late";
+//   }
+//   const hour = new Date().getHours(); // browser time = lead's local time
+//   return hour >= 9 && hour < 21
+//     ? "within the next few minutes"
+//     : "first thing tomorrow morning";
+// }
+
+function buildCallPromise() {
+  if (!TIME_BASED_COPY) {
+    return "within a few minutes, or first thing in the morning if it’s late";
+  }
+
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+
+  const hour = Number(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: timezone,
+      hour: "numeric",
+      hour12: false,
+    }).format(new Date())
+  );
+
+  return hour >= 9 && hour < 21
+    ? "within the next few minutes"
+    : "first thing tomorrow morning";
 }
 
 // Q7: last typed gate. Shows the loading screen, saves the answer, tags the lane,
@@ -884,16 +1062,6 @@ async function disqualify() {
   }
   transitionName.value = "slide-up";
   phase.value = "ending";
-}
-
-function buildCallPromise() {
-  if (!TIME_BASED_COPY) {
-    return "within a few minutes, or first thing in the morning if it’s late";
-  }
-  const hour = new Date().getHours(); // browser time = lead's local time
-  return hour >= 9 && hour < 21
-    ? "within the next few minutes"
-    : "first thing tomorrow morning";
 }
 
 // DQ ending button
@@ -1182,7 +1350,7 @@ function saveVitoContact() {
   @include mixins.caption-font;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--gray-5);
+  color: var(--gray-6);
   margin: 24px 0 0;
   padding-top: 18px;
   border-top: 1px solid var(--gray-2);
@@ -1628,8 +1796,23 @@ function saveVitoContact() {
   }
 }
 
+.q-end__note {
+  @include mixins.fz-body($color: var(--soft-grey));
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--light-grey);
+  border-radius: var(--radius-small);
+  flex-shrink: 0;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+  }
+}
+
 .q-end__close-note {
-  @include mixins.fz-body($color: var(--gray-5));
+  @include mixins.fz-body($color: var(--gray-6));
   font-size: 15px;
   text-align: center;
   margin: 4px 0 0;
