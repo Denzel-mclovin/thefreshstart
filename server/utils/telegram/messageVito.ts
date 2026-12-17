@@ -8,7 +8,12 @@ function escapeHtml(value: unknown) {
     .replace(/"/g, "&quot;");
 }
 
-type TelegramButton = { text: string; url?: string; copy_text?: { text: string } };
+type TelegramButton = { 
+    text: string; 
+    url?: string; 
+    callback_data?: string;
+    copy_text?: { text: string } 
+};
 
 async function postToChat(
   token: string,
@@ -54,7 +59,11 @@ function copyableLink(url: string) {
 
 export async function sendTelegramMessage(
   text: string,
-  options: { button?: TelegramButton & { url: string }; copyLink?: boolean } = {},
+  options: { 
+    button?: TelegramButton & { url: string }; 
+    copyLink?: boolean;
+    extraButtons?: TelegramButton[];
+    } = {},
 ) {
   const config = useRuntimeConfig();
   const token = config.tgBotToken;
@@ -67,7 +76,8 @@ export async function sendTelegramMessage(
     throw new Error("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_IDS are not configured");
   }
 
-  const { button, copyLink } = options;
+//   const { button, copyLink } = options;
+  const { button, copyLink, extraButtons = [] } = options;
   const buttons: TelegramButton[] = button ? [button] : [];
   let message = text;
 
@@ -80,13 +90,16 @@ export async function sendTelegramMessage(
     }
   }
 
+  buttons.push(...extraButtons);
+
   const results = await Promise.allSettled(
     chatIds.map(async (chatId: string) => {
       let r = await postWithRetry(token, chatId, message, buttons);
 
       if (!r.ok && button && /button/i.test(r.description)) {
         const fallback = `${message}\n\n<a href="${escapeHtml(button.url)}">${escapeHtml(button.text)}</a>`;
-        r = await postWithRetry(token, chatId, fallback);
+        // r = await postWithRetry(token, chatId, fallback);
+        r = await postWithRetry(token, chatId, fallback, extraButtons);
       }
 
       if (!r.ok) throw new Error(`Telegram ${chatId}: ${r.description}`);
@@ -140,6 +153,21 @@ function localTime(timezone?: string | null) {
   }
 }
 
+export const disqualifyButton = (leadId: string | number): TelegramButton => ({
+  text: "🚫 Disqualified lead",
+  callback_data: `dq:ask:${leadId}`,
+});
+
+export function leadButtons(lead: Record<string, any>): TelegramButton[][] {
+  const url = bookingLink(lead);
+  const link = copyableLink(url);
+  return [
+    [{ text: "📅 Book the decision call", url }],
+    ...(link ? [[{ text: "🔗 Copy link", copy_text: { text: link } }]] : []),
+    [disqualifyButton(lead.id)],
+  ];
+}
+
 export async function notifyQualifiedLead(lead: Record<string, any>) {
   const label = (key: string, value?: string | null) =>
     value ? OPTION_LABELS[key]?.[value] || value : "—";
@@ -174,5 +202,6 @@ export async function notifyQualifiedLead(lead: Record<string, any>) {
   await sendTelegramMessage(text, {
     button: { text: "📅 Book the decision call", url: bookingLink(lead) },
     copyLink: true,
+    extraButtons: [disqualifyButton(lead.id)],
   });
 }
