@@ -59,6 +59,7 @@ export default defineNuxtConfig({
     metaTestEventCode: process.env.META_TEST_EVENT_CODE,
     tgBotToken: process.env.TELEGRAM_BOT_TOKEN,
     tgChatId: process.env.TELEGRAM_CHAT_ID,
+    tgWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET,
 
     public: {
       supabaseKey: process.env.SUPABASE_KEY,
