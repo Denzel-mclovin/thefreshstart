@@ -614,9 +614,20 @@ onBeforeUnmount(() => {
 
 // ─── Navigation ────────────────────────────────────────────────────────────
 function startApplication() {
+  if (phase.value !== "intro") return;
+
   transitionName.value = "slide-up";
   stepIdx.value = 0;
+
+  sendQuizStartEvent();
+
   phase.value = "questions";
+}
+
+function sendQuizStartEvent() {
+  if (TEST_MODE.value) return;
+
+  window.fbq?.("trackCustom", "QuizStart");
 }
 
 function pick(field, value) {
