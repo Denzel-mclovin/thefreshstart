@@ -530,7 +530,23 @@ export default defineEventHandler(async (event) => {
       });
       if (claim.count !== 1) return;
       try {
-        await notifyQualifiedLead(lead);
+        const alert = await notifyQualifiedLead(lead);
+        // Save the alert's message_id so the Fresh Start calculator reply can
+        // thread under it. Defensive: a failure here must not undo the alert
+        // or the claim above, so it is swallowed separately.
+        if (alert?.messageId) {
+          try {
+            await prisma.lead.update({
+              where: { id: lead.id },
+              data: { telegramAlertMessageId: alert.messageId },
+            });
+          } catch (saveErr: any) {
+            console.error(
+              "Saving telegramAlertMessageId failed:",
+              saveErr?.message || saveErr,
+            );
+          }
+        }
       } catch (tgErr: any) {
         console.error("Telegram alert failed:", tgErr?.message || tgErr);
         await prisma.lead.update({

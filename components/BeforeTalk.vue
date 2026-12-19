@@ -69,6 +69,10 @@
           </div>
         </article>
       </div>
+
+      <div class="before-talk__calc">
+        <MeridaCalculator />
+      </div>
     </div>
   </section>
 </template>
@@ -104,6 +108,10 @@
     @media screen and (max-width: 768px) {
       grid-template-columns: 1fr;
     }
+  }
+
+  &__calc {
+    margin-top: 16px;
   }
 }
 

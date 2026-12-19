@@ -321,6 +321,8 @@ export const LeadScalarFieldEnum = {
   q7FitStatement: 'q7FitStatement',
   breakdownRequestedAt: 'breakdownRequestedAt',
   qualifiedNotifiedAt: 'qualifiedNotifiedAt',
+  telegramAlertMessageId: 'telegramAlertMessageId',
+  telegramCalcMessageId: 'telegramCalcMessageId',
   status: 'status',
   firstVisitAt: 'firstVisitAt',
   quizStartedAt: 'quizStartedAt',

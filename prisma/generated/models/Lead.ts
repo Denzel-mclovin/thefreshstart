@@ -30,12 +30,16 @@ export type LeadAvgAggregateOutputType = {
   quizAttempts: number | null
   lastStep: number | null
   applicationVersion: number | null
+  telegramAlertMessageId: number | null
+  telegramCalcMessageId: number | null
 }
 
 export type LeadSumAggregateOutputType = {
   quizAttempts: number | null
   lastStep: number | null
   applicationVersion: number | null
+  telegramAlertMessageId: number | null
+  telegramCalcMessageId: number | null
 }
 
 export type LeadMinAggregateOutputType = {
@@ -85,6 +89,8 @@ export type LeadMinAggregateOutputType = {
   q7FitStatement: string | null
   breakdownRequestedAt: Date | null
   qualifiedNotifiedAt: Date | null
+  telegramAlertMessageId: number | null
+  telegramCalcMessageId: number | null
   status: $Enums.LeadStatus | null
   firstVisitAt: Date | null
   quizStartedAt: Date | null
@@ -153,6 +159,8 @@ export type LeadMaxAggregateOutputType = {
   q7FitStatement: string | null
   breakdownRequestedAt: Date | null
   qualifiedNotifiedAt: Date | null
+  telegramAlertMessageId: number | null
+  telegramCalcMessageId: number | null
   status: $Enums.LeadStatus | null
   firstVisitAt: Date | null
   quizStartedAt: Date | null
@@ -221,6 +229,8 @@ export type LeadCountAggregateOutputType = {
   q7FitStatement: number
   breakdownRequestedAt: number
   qualifiedNotifiedAt: number
+  telegramAlertMessageId: number
+  telegramCalcMessageId: number
   status: number
   firstVisitAt: number
   quizStartedAt: number
@@ -248,12 +258,16 @@ export type LeadAvgAggregateInputType = {
   quizAttempts?: true
   lastStep?: true
   applicationVersion?: true
+  telegramAlertMessageId?: true
+  telegramCalcMessageId?: true
 }
 
 export type LeadSumAggregateInputType = {
   quizAttempts?: true
   lastStep?: true
   applicationVersion?: true
+  telegramAlertMessageId?: true
+  telegramCalcMessageId?: true
 }
 
 export type LeadMinAggregateInputType = {
@@ -303,6 +317,8 @@ export type LeadMinAggregateInputType = {
   q7FitStatement?: true
   breakdownRequestedAt?: true
   qualifiedNotifiedAt?: true
+  telegramAlertMessageId?: true
+  telegramCalcMessageId?: true
   status?: true
   firstVisitAt?: true
   quizStartedAt?: true
@@ -371,6 +387,8 @@ export type LeadMaxAggregateInputType = {
   q7FitStatement?: true
   breakdownRequestedAt?: true
   qualifiedNotifiedAt?: true
+  telegramAlertMessageId?: true
+  telegramCalcMessageId?: true
   status?: true
   firstVisitAt?: true
   quizStartedAt?: true
@@ -439,6 +457,8 @@ export type LeadCountAggregateInputType = {
   q7FitStatement?: true
   breakdownRequestedAt?: true
   qualifiedNotifiedAt?: true
+  telegramAlertMessageId?: true
+  telegramCalcMessageId?: true
   status?: true
   firstVisitAt?: true
   quizStartedAt?: true
@@ -594,6 +614,8 @@ export type LeadGroupByOutputType = {
   q7FitStatement: string | null
   breakdownRequestedAt: Date | null
   qualifiedNotifiedAt: Date | null
+  telegramAlertMessageId: number | null
+  telegramCalcMessageId: number | null
   status: $Enums.LeadStatus
   firstVisitAt: Date | null
   quizStartedAt: Date | null
@@ -685,6 +707,8 @@ export type LeadWhereInput = {
   q7FitStatement?: Prisma.StringNullableFilter<"Lead"> | string | null
   breakdownRequestedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   qualifiedNotifiedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  telegramAlertMessageId?: Prisma.IntNullableFilter<"Lead"> | number | null
+  telegramCalcMessageId?: Prisma.IntNullableFilter<"Lead"> | number | null
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -757,6 +781,8 @@ export type LeadOrderByWithRelationInput = {
   q7FitStatement?: Prisma.SortOrderInput | Prisma.SortOrder
   breakdownRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   qualifiedNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrderInput | Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -832,6 +858,8 @@ export type LeadWhereUniqueInput = Prisma.AtLeast<{
   q7FitStatement?: Prisma.StringNullableFilter<"Lead"> | string | null
   breakdownRequestedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   qualifiedNotifiedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  telegramAlertMessageId?: Prisma.IntNullableFilter<"Lead"> | number | null
+  telegramCalcMessageId?: Prisma.IntNullableFilter<"Lead"> | number | null
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -904,6 +932,8 @@ export type LeadOrderByWithAggregationInput = {
   q7FitStatement?: Prisma.SortOrderInput | Prisma.SortOrder
   breakdownRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   qualifiedNotifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrderInput | Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -980,6 +1010,8 @@ export type LeadScalarWhereWithAggregatesInput = {
   q7FitStatement?: Prisma.StringNullableWithAggregatesFilter<"Lead"> | string | null
   breakdownRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   qualifiedNotifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+  telegramAlertMessageId?: Prisma.IntNullableWithAggregatesFilter<"Lead"> | number | null
+  telegramCalcMessageId?: Prisma.IntNullableWithAggregatesFilter<"Lead"> | number | null
   status?: Prisma.EnumLeadStatusWithAggregatesFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
@@ -1048,6 +1080,8 @@ export type LeadCreateInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1119,6 +1153,8 @@ export type LeadUncheckedCreateInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1190,6 +1226,8 @@ export type LeadUpdateInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1261,6 +1299,8 @@ export type LeadUncheckedUpdateInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1332,6 +1372,8 @@ export type LeadCreateManyInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1400,6 +1442,8 @@ export type LeadUpdateManyMutationInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1467,6 +1511,8 @@ export type LeadUncheckedUpdateManyInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1545,6 +1591,8 @@ export type LeadCountOrderByAggregateInput = {
   q7FitStatement?: Prisma.SortOrder
   breakdownRequestedAt?: Prisma.SortOrder
   qualifiedNotifiedAt?: Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrder
@@ -1570,6 +1618,8 @@ export type LeadAvgOrderByAggregateInput = {
   quizAttempts?: Prisma.SortOrder
   lastStep?: Prisma.SortOrder
   applicationVersion?: Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrder
 }
 
 export type LeadMaxOrderByAggregateInput = {
@@ -1619,6 +1669,8 @@ export type LeadMaxOrderByAggregateInput = {
   q7FitStatement?: Prisma.SortOrder
   breakdownRequestedAt?: Prisma.SortOrder
   qualifiedNotifiedAt?: Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrder
@@ -1687,6 +1739,8 @@ export type LeadMinOrderByAggregateInput = {
   q7FitStatement?: Prisma.SortOrder
   breakdownRequestedAt?: Prisma.SortOrder
   qualifiedNotifiedAt?: Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   firstVisitAt?: Prisma.SortOrder
   quizStartedAt?: Prisma.SortOrder
@@ -1712,6 +1766,8 @@ export type LeadSumOrderByAggregateInput = {
   quizAttempts?: Prisma.SortOrder
   lastStep?: Prisma.SortOrder
   applicationVersion?: Prisma.SortOrder
+  telegramAlertMessageId?: Prisma.SortOrder
+  telegramCalcMessageId?: Prisma.SortOrder
 }
 
 export type LeadScalarRelationFilter = {
@@ -1858,6 +1914,8 @@ export type LeadCreateWithoutSellerInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -1928,6 +1986,8 @@ export type LeadUncheckedCreateWithoutSellerInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2027,6 +2087,8 @@ export type LeadScalarWhereInput = {
   q7FitStatement?: Prisma.StringNullableFilter<"Lead"> | string | null
   breakdownRequestedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   qualifiedNotifiedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
+  telegramAlertMessageId?: Prisma.IntNullableFilter<"Lead"> | number | null
+  telegramCalcMessageId?: Prisma.IntNullableFilter<"Lead"> | number | null
   status?: Prisma.EnumLeadStatusFilter<"Lead"> | $Enums.LeadStatus
   firstVisitAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
   quizStartedAt?: Prisma.DateTimeNullableFilter<"Lead"> | Date | string | null
@@ -2095,6 +2157,8 @@ export type LeadCreateWithoutClientInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2165,6 +2229,8 @@ export type LeadUncheckedCreateWithoutClientInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2251,6 +2317,8 @@ export type LeadUpdateWithoutClientInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2321,6 +2389,8 @@ export type LeadUncheckedUpdateWithoutClientInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2391,6 +2461,8 @@ export type LeadCreateWithoutAnswersInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2461,6 +2533,8 @@ export type LeadUncheckedCreateWithoutAnswersInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2547,6 +2621,8 @@ export type LeadUpdateWithoutAnswersInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2617,6 +2693,8 @@ export type LeadUncheckedUpdateWithoutAnswersInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2687,6 +2765,8 @@ export type LeadCreateWithoutStatusHistoryInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2757,6 +2837,8 @@ export type LeadUncheckedCreateWithoutStatusHistoryInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -2843,6 +2925,8 @@ export type LeadUpdateWithoutStatusHistoryInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2913,6 +2997,8 @@ export type LeadUncheckedUpdateWithoutStatusHistoryInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2983,6 +3069,8 @@ export type LeadCreateManySellerInput = {
   q7FitStatement?: string | null
   breakdownRequestedAt?: Date | string | null
   qualifiedNotifiedAt?: Date | string | null
+  telegramAlertMessageId?: number | null
+  telegramCalcMessageId?: number | null
   status?: $Enums.LeadStatus
   firstVisitAt?: Date | string | null
   quizStartedAt?: Date | string | null
@@ -3050,6 +3138,8 @@ export type LeadUpdateWithoutSellerInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3120,6 +3210,8 @@ export type LeadUncheckedUpdateWithoutSellerInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3190,6 +3282,8 @@ export type LeadUncheckedUpdateManyWithoutSellerInput = {
   q7FitStatement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   breakdownRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   qualifiedNotifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  telegramAlertMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  telegramCalcMessageId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
   firstVisitAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quizStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3297,6 +3391,8 @@ export type LeadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   q7FitStatement?: boolean
   breakdownRequestedAt?: boolean
   qualifiedNotifiedAt?: boolean
+  telegramAlertMessageId?: boolean
+  telegramCalcMessageId?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -3370,6 +3466,8 @@ export type LeadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   q7FitStatement?: boolean
   breakdownRequestedAt?: boolean
   qualifiedNotifiedAt?: boolean
+  telegramAlertMessageId?: boolean
+  telegramCalcMessageId?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -3439,6 +3537,8 @@ export type LeadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   q7FitStatement?: boolean
   breakdownRequestedAt?: boolean
   qualifiedNotifiedAt?: boolean
+  telegramAlertMessageId?: boolean
+  telegramCalcMessageId?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -3508,6 +3608,8 @@ export type LeadSelectScalar = {
   q7FitStatement?: boolean
   breakdownRequestedAt?: boolean
   qualifiedNotifiedAt?: boolean
+  telegramAlertMessageId?: boolean
+  telegramCalcMessageId?: boolean
   status?: boolean
   firstVisitAt?: boolean
   quizStartedAt?: boolean
@@ -3529,7 +3631,7 @@ export type LeadSelectScalar = {
   assignedAt?: boolean
 }
 
-export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "sessionId" | "quizAttempts" | "lastStep" | "completedAt" | "firstName" | "lastName" | "phone" | "email" | "timezone" | "quizComment" | "qualified" | "calendlyInviteeUri" | "calendlyEventUri" | "trafficSource" | "utmSource" | "utmMedium" | "utmCampaign" | "utmTerm" | "utmContent" | "metaCampaignId" | "metaAdsetId" | "metaAdId" | "fbclid" | "fbc" | "fbp" | "referrer" | "landingPage" | "financingFlag" | "q1RemoteStatus" | "q2TimeCommitment" | "q3Autonomy" | "q4FinancialReadiness" | "q5ConcernCode" | "q5ConcernFreetext" | "applicationVersion" | "lane" | "q3Investment" | "q4Timeline" | "q5DecisionMaker" | "q6WorkIncome" | "q7FitStatement" | "breakdownRequestedAt" | "qualifiedNotifiedAt" | "status" | "firstVisitAt" | "quizStartedAt" | "leadCreatedAt" | "quizCompletedAt" | "bookingMadeAt" | "callScheduledFor" | "callOutcomeAt" | "closedAt" | "refundedAt" | "consentSms" | "consentSmsAt" | "consentSmsText" | "consentEmail" | "consentIp" | "consentUserAgent" | "activeCampaignContactId" | "sellerId" | "assignedAt", ExtArgs["result"]["lead"]>
+export type LeadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "createdAt" | "updatedAt" | "sessionId" | "quizAttempts" | "lastStep" | "completedAt" | "firstName" | "lastName" | "phone" | "email" | "timezone" | "quizComment" | "qualified" | "calendlyInviteeUri" | "calendlyEventUri" | "trafficSource" | "utmSource" | "utmMedium" | "utmCampaign" | "utmTerm" | "utmContent" | "metaCampaignId" | "metaAdsetId" | "metaAdId" | "fbclid" | "fbc" | "fbp" | "referrer" | "landingPage" | "financingFlag" | "q1RemoteStatus" | "q2TimeCommitment" | "q3Autonomy" | "q4FinancialReadiness" | "q5ConcernCode" | "q5ConcernFreetext" | "applicationVersion" | "lane" | "q3Investment" | "q4Timeline" | "q5DecisionMaker" | "q6WorkIncome" | "q7FitStatement" | "breakdownRequestedAt" | "qualifiedNotifiedAt" | "telegramAlertMessageId" | "telegramCalcMessageId" | "status" | "firstVisitAt" | "quizStartedAt" | "leadCreatedAt" | "quizCompletedAt" | "bookingMadeAt" | "callScheduledFor" | "callOutcomeAt" | "closedAt" | "refundedAt" | "consentSms" | "consentSmsAt" | "consentSmsText" | "consentEmail" | "consentIp" | "consentUserAgent" | "activeCampaignContactId" | "sellerId" | "assignedAt", ExtArgs["result"]["lead"]>
 export type LeadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   seller?: boolean | Prisma.Lead$sellerArgs<ExtArgs>
   answers?: boolean | Prisma.Lead$answersArgs<ExtArgs>
@@ -3599,6 +3701,8 @@ export type $LeadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     q7FitStatement: string | null
     breakdownRequestedAt: Date | null
     qualifiedNotifiedAt: Date | null
+    telegramAlertMessageId: number | null
+    telegramCalcMessageId: number | null
     status: $Enums.LeadStatus
     firstVisitAt: Date | null
     quizStartedAt: Date | null
@@ -4091,6 +4195,8 @@ export interface LeadFieldRefs {
   readonly q7FitStatement: Prisma.FieldRef<"Lead", 'String'>
   readonly breakdownRequestedAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly qualifiedNotifiedAt: Prisma.FieldRef<"Lead", 'DateTime'>
+  readonly telegramAlertMessageId: Prisma.FieldRef<"Lead", 'Int'>
+  readonly telegramCalcMessageId: Prisma.FieldRef<"Lead", 'Int'>
   readonly status: Prisma.FieldRef<"Lead", 'LeadStatus'>
   readonly firstVisitAt: Prisma.FieldRef<"Lead", 'DateTime'>
   readonly quizStartedAt: Prisma.FieldRef<"Lead", 'DateTime'>

@@ -36,7 +36,11 @@ async function postToChat(
     signal: AbortSignal.timeout(8000),
   });
   const data: any = await res.json().catch(() => ({}));
-  return { ok: res.ok && data.ok, description: data.description || res.statusText };
+  return {
+    ok: res.ok && data.ok,
+    description: data.description || res.statusText,
+    messageId: data.result?.message_id as number | undefined,
+  };
 }
 
 async function postWithRetry(...args: Parameters<typeof postToChat>) {
@@ -103,6 +107,7 @@ export async function sendTelegramMessage(
       }
 
       if (!r.ok) throw new Error(`Telegram ${chatId}: ${r.description}`);
+      return { chatId, messageId: r.messageId };
     }),
   );
 
@@ -113,6 +118,19 @@ export async function sendTelegramMessage(
   if (failed.length === results.length) {
     throw new Error("Telegram: message was not delivered to any chat");
   }
+
+  // The primary chat is the first configured id; the calculator reply threads
+  // under this message in that chat. Returning this is additive — existing
+  // callers ignore the value.
+  const primaryChatId = chatIds[0];
+  const primary = results.find(
+    (r): r is PromiseFulfilledResult<{ chatId: string; messageId?: number }> =>
+      r.status === "fulfilled" && r.value.chatId === primaryChatId,
+  );
+  return {
+    chatId: primaryChatId,
+    messageId: primary?.value.messageId ?? null,
+  };
 }
 
 function bookingLink(lead: Record<string, any>) {
@@ -199,7 +217,7 @@ export async function notifyQualifiedLead(lead: Record<string, any>) {
     `<b>Source:</b> ${escapeHtml(lead.utmSource || "direct")} / ${escapeHtml(lead.utmCampaign || "—")}`,
   ].join("\n");
 
-  await sendTelegramMessage(text, {
+  return await sendTelegramMessage(text, {
     button: { text: "📅 Book the decision call", url: bookingLink(lead) },
     copyLink: true,
     extraButtons: [disqualifyButton(lead.id)],
