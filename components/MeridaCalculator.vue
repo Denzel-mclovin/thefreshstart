@@ -1,106 +1,121 @@
 <!--
-  Fresh Start qualified-screen calculator ("Your numbers, roughly.")
-  Shown on the confirmation page, inside the "Three things before we talk"
-  section. It computes the estimate in the browser instantly, then fires a
-  best-effort POST to /api/calculator (server recomputes, writes ActiveCampaign,
-  replies on Telegram). The lead is identified by the existing `quiz_session`
-  cookie, so no prop is required.
+  Fresh Start — Q3 calculator ("Run your numbers.")
+  Per the corrected application spec, this is quiz step 3, seen by everyone.
+  Three inputs: current US state (dropdown), annual income, and current monthly
+  cost of living. It renders two lines the moment state + income are valid:
+    Line 1 — the personalised tax line (federal FEIE saving + state tax now,
+             with the no-wage-tax and sticky-state variants).
+    Line 2 — the standard Mérida monthly cost-of-living range.
+  A best-effort POST to /api/calculator mirrors the same figures to
+  ActiveCampaign and replies on Telegram. The lead is identified by the existing
+  `quiz_session` cookie, so no prop is required.
+
+  NOTE: final placement is Q3 inside the quiz (QuizPopup.vue); this component is
+  currently still mounted on the confirmation screen pending that quiz work.
 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { calculate, COPY, parseMoney, usd, type CalculatorResult } from '../utils/freshStartCalculator';
+import {
+  calculateQ3,
+  COPY_Q3,
+  STATE_OPTIONS,
+  parseMoney,
+  type Q3Result,
+} from '../utils/freshStartCalculator';
 
 // The quiz stores the lead's session id in this cookie; Lead.sessionId is unique.
 const quizSession = useCookie<string | null>('quiz_session');
 
-const location = ref('');
-const monthlyRaw = ref('');
+const state = ref('');
 const incomeRaw = ref('');
-const result = ref<CalculatorResult | null>(null);
+const monthlyRaw = ref('');
+let posted = ''; // guards against re-POSTing the same numbers
 
-const monthly = computed(() => parseMoney(monthlyRaw.value));
 const income = computed(() => parseMoney(incomeRaw.value));
-const ready = computed(() => !Number.isNaN(monthly.value) && !Number.isNaN(income.value));
+const monthly = computed(() => parseMoney(monthlyRaw.value));
+// The cost-of-living line is standard, so the result only needs a state and an
+// income. Monthly cost is captured when given, but doesn't gate the display.
+const ready = computed(() => state.value !== '' && !Number.isNaN(income.value));
+const result = computed<Q3Result | null>(() =>
+  ready.value
+    ? calculateQ3({
+        state: state.value,
+        annualIncome: income.value,
+        monthlyCost: Number.isNaN(monthly.value) ? 0 : monthly.value,
+      })
+    : null,
+);
 
-function run() {
+// Mirror the figures to the server once per distinct (state, income, cost).
+// Fire-and-forget: the lead already sees the numbers, so a sync failure is silent.
+function sync() {
   if (!ready.value) return;
-  const input = { location: location.value, monthlyCost: monthly.value, annualIncome: income.value };
-  result.value = calculate(input); // show instantly; the server call below is fire-and-forget
+  const monthlyValue = Number.isNaN(monthly.value) ? 0 : monthly.value;
+  const key = `${state.value}|${income.value}|${monthlyValue}`;
+  if (key === posted) return;
+  posted = key;
   $fetch('/api/calculator', {
     method: 'POST',
-    body: { sessionId: quizSession.value ?? '', ...input },
+    body: {
+      sessionId: quizSession.value ?? '',
+      state: state.value,
+      annualIncome: income.value,
+      monthlyCost: monthlyValue,
+    },
   }).catch(() => {});
 }
 </script>
 
 <template>
   <section class="calc" aria-labelledby="calc-h">
-    <h2 id="calc-h" class="calc__title">{{ COPY.title }}</h2>
-    <p class="calc__intro">{{ COPY.intro }}</p>
+    <h2 id="calc-h" class="calc__title">{{ COPY_Q3.question }}</h2>
 
     <div class="calc__fields">
       <div class="calc__field">
-        <label for="calc-location">{{ COPY.locationLabel }}</label>
-        <input
-          id="calc-location"
-          v-model="location"
-          type="text"
-          autocomplete="address-level2"
-          :placeholder="COPY.locationPlaceholder"
-        />
+        <label for="calc-state">{{ COPY_Q3.stateLabel }}</label>
+        <select id="calc-state" v-model="state" @change="sync">
+          <option value="" disabled>{{ COPY_Q3.statePlaceholder }}</option>
+          <option v-for="opt in STATE_OPTIONS" :key="opt.code" :value="opt.code">
+            {{ opt.name }}
+          </option>
+        </select>
       </div>
 
       <div class="calc__field">
-        <label for="calc-cost">{{ COPY.costLabel }}</label>
-        <input
-          id="calc-cost"
-          v-model="monthlyRaw"
-          type="text"
-          inputmode="numeric"
-          :placeholder="COPY.costPlaceholder"
-        />
-      </div>
-
-      <div class="calc__field">
-        <label for="calc-income">{{ COPY.incomeLabel }}</label>
+        <label for="calc-income">{{ COPY_Q3.incomeLabel }}</label>
         <input
           id="calc-income"
           v-model="incomeRaw"
           type="text"
           inputmode="numeric"
-          :placeholder="COPY.incomePlaceholder"
+          autocomplete="off"
+          :placeholder="COPY_Q3.incomePlaceholder"
+          @blur="sync"
+        />
+      </div>
+
+      <div class="calc__field">
+        <label for="calc-cost">{{ COPY_Q3.costLabel }}</label>
+        <input
+          id="calc-cost"
+          v-model="monthlyRaw"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          :placeholder="COPY_Q3.costPlaceholder"
+          @blur="sync"
         />
       </div>
     </div>
 
-    <button class="calc__button" type="button" :disabled="!ready" @click="run">
-      {{ COPY.button }}
-    </button>
-
     <div v-if="result" aria-live="polite" class="calc__result">
-      <dl>
-        <div class="calc__line">
-          <dt>{{ COPY.lineCostOfLiving }}</dt>
-          <dd>{{ COPY.perYear(result.costOfLivingLine) }}</dd>
-        </div>
-        <div class="calc__line">
-          <dt>{{ COPY.lineFederal }}</dt>
-          <dd>{{ COPY.perYear(result.federalLine) }}</dd>
-        </div>
-        <div v-if="result.stateLine !== null" class="calc__line">
-          <dt>{{ COPY.lineState }}</dt>
-          <dd>{{ COPY.perYear(result.stateLine) }}</dd>
-        </div>
-        <div v-if="result.cityLine !== null" class="calc__line">
-          <dt>{{ COPY.lineCity }}</dt>
-          <dd>{{ COPY.perYear(result.cityLine) }}</dd>
-        </div>
-      </dl>
-      <p class="calc__big">
-        {{ result.low !== null ? COPY.result(result.low, result.high!) : COPY.noLoss }}
+      <p class="calc__line">
+        {{ COPY_Q3.taxLine(result) }}
       </p>
-      <p class="calc__disclaimer">{{ COPY.disclaimer }}</p>
-      <p class="calc__note">{{ COPY.household() }}</p>
+      <p class="calc__line">
+        {{ COPY_Q3.costLine(result.meridaMonthlyLow, result.meridaMonthlyHigh) }}
+      </p>
+      <p class="calc__disclaimer">{{ COPY_Q3.disclaimer }}</p>
     </div>
   </section>
 </template>
@@ -122,13 +137,6 @@ function run() {
     color: var(--dark-green);
   }
 
-  &__intro {
-    margin: 0;
-    font-family: var(--font-aeonik, sans-serif);
-    font-size: clamp(0.875rem, 2vw, 1rem);
-    color: var(--text-secondary);
-  }
-
   &__fields {
     display: flex;
     flex-direction: column;
@@ -146,7 +154,8 @@ function run() {
       color: var(--dark-green);
     }
 
-    input {
+    input,
+    select {
       width: 100%;
       padding: 12px 14px;
       font-family: var(--font-aeonik, sans-serif);
@@ -167,60 +176,18 @@ function run() {
     }
   }
 
-  &__button {
-    align-self: flex-start;
-    padding: 12px 20px;
-    font-family: var(--font-aeonik, sans-serif);
-    font-size: 1rem;
-    color: var(--soft-white);
-    background-color: var(--dark-green);
-    border: 1px solid var(--dark-green);
-    border-radius: var(--radius-small);
-    cursor: pointer;
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-  }
-
   &__result {
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding-top: 8px;
     border-top: 1px solid var(--gray-2);
-
-    dl {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
   }
 
   &__line {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-family: var(--font-aeonik, sans-serif);
-    font-size: clamp(0.875rem, 2vw, 1rem);
-
-    dt {
-      color: var(--text-secondary);
-    }
-
-    dd {
-      margin: 0;
-      font-weight: 600;
-      color: var(--dark-green);
-    }
-  }
-
-  &__big {
     margin: 0;
     font-family: var(--font-aeonik, sans-serif);
-    font-size: clamp(1.125rem, 3vw, 1.5rem);
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
     font-weight: 700;
     color: var(--dark-green);
   }
@@ -229,13 +196,6 @@ function run() {
     margin: 0;
     font-family: var(--font-aeonik, sans-serif);
     font-size: 0.75rem;
-    color: var(--text-secondary);
-  }
-
-  &__note {
-    margin: 0;
-    font-family: var(--font-aeonik, sans-serif);
-    font-size: 0.875rem;
     color: var(--text-secondary);
   }
 }

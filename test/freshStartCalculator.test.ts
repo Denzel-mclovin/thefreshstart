@@ -2,10 +2,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   calculate,
+  calculateQ3,
   COPY,
+  COPY_Q3,
   federalTaxAbroad,
   federalTaxIfStaying,
   formatTelegram,
+  formatTelegramQ3,
+  meridaMonthlyRange,
   parseLocation,
   parseMoney,
 } from '../utils/freshStartCalculator';
@@ -125,6 +129,80 @@ describe('Telegram reply', () => {
         'Extra federal tax: $11,800/yr',
         'Extra state tax: $0/yr',
         'Staying costs roughly: $40,000–$50,000/yr',
+      ].join('\n'),
+    );
+  });
+});
+
+describe('Q3 — three-input tax + cost-of-living calculator', () => {
+  it('standard Mérida monthly range is $1,450–$1,950 (±15% of $1,704, to $50)', () => {
+    expect(meridaMonthlyRange()).toEqual({ low: 1450, high: 1950 });
+  });
+
+  it('no-wage-tax state (TX): federal saving, no state line', () => {
+    const r = calculateQ3({ state: 'TX', annualIncome: 65000, monthlyCost: 3200 });
+    expect(r.stateName).toBe('Texas');
+    expect(r.kind).toBe('none');
+    expect(r.federalSaved).toBe(5600); // fed(65k) = 5,552 → $5,600; abroad = 0
+    expect(r.stateTaxNow).toBeNull();
+    expect([r.meridaMonthlyLow, r.meridaMonthlyHigh]).toEqual([1450, 1950]);
+  });
+
+  it('ordinary income-tax state (CO): federal saving + state tax now', () => {
+    const r = calculateQ3({ state: 'CO', annualIncome: 65000, monthlyCost: 3200 });
+    expect(r.kind).toBe('income');
+    expect(r.federalSaved).toBe(5600);
+    expect(r.stateTaxNow).toBe(2200); // (65,000 − 16,100) × 4.4% = 2,151.6 → $2,200
+  });
+
+  it('sticky state (CA): flagged sticky, with a positive state tax', () => {
+    const r = calculateQ3({ state: 'CA', annualIncome: 120000, monthlyCost: 4000 });
+    expect(r.kind).toBe('sticky');
+    expect(r.stateTaxNow).toBeGreaterThan(0);
+  });
+
+  it('state code is normalised (lower-case accepted)', () => {
+    const r = calculateQ3({ state: 'tx', annualIncome: 65000, monthlyCost: 0 });
+    expect(r.state).toBe('TX');
+    expect(r.kind).toBe('none');
+  });
+
+  it('COPY_Q3.taxLine — no-wage-tax variant', () => {
+    expect(COPY_Q3.taxLine({ federalSaved: 5600, stateTaxNow: null, kind: 'none' })).toBe(
+      "If you qualify, you'd stop paying roughly $5,600 a year in federal income tax. " +
+        "Your state doesn't tax wages, so the federal line is the whole story.",
+    );
+  });
+
+  it('COPY_Q3.taxLine — income-tax variant', () => {
+    expect(COPY_Q3.taxLine({ federalSaved: 5600, stateTaxNow: 2200, kind: 'income' })).toBe(
+      "If you qualify, you'd stop paying roughly $5,600 a year in federal income tax, " +
+        "and about $2,200 a year your state takes now.",
+    );
+  });
+
+  it('COPY_Q3.taxLine — sticky variant adds the CPA caveat', () => {
+    const line = COPY_Q3.taxLine({ federalSaved: 17300, stateTaxNow: 6900, kind: 'sticky' });
+    expect(line).toContain('and about $6,900 a year your state takes now.');
+    expect(line).toContain("Your state needs a CPA's eyes before the move.");
+  });
+
+  it('COPY_Q3.costLine renders the standard Mérida range', () => {
+    expect(COPY_Q3.costLine(1450, 1950)).toBe(
+      'The same monthly life runs roughly $1,450–$1,950 in a city like Mérida.',
+    );
+  });
+
+  it('formatTelegramQ3 summarises the figures for Vito', () => {
+    const input = { state: 'TX', annualIncome: 65000, monthlyCost: 3200 };
+    expect(formatTelegramQ3('Sarah', input, calculateQ3(input))).toBe(
+      [
+        '📊 Calculator: Sarah',
+        'State: Texas',
+        'Income: $65,000/yr',
+        'Cost of living now: $3,200/mo',
+        'Federal tax saved (FEIE): $5,600/yr',
+        'State tax now: none (no-wage-tax state)',
       ].join('\n'),
     );
   });

@@ -402,3 +402,143 @@ export function formatTelegram(firstName: string, input: CalculatorInput, r: Cal
   );
   return lines.join('\n');
 }
+
+// ---------------------------------------------------------------------------
+// 7. Q3 — the quiz-step calculator ("Run your numbers.")
+//
+//    The application spec (Dec 20 2026, corrected) makes the calculator Q3,
+//    seen by everyone, with THREE inputs: current US state (dropdown), annual
+//    income, and current monthly cost of living. It renders two lines:
+//
+//      Line 1 (tax, personalised): the federal income tax the FEIE move would
+//        stop, plus — for income-tax states — the state tax they pay now.
+//        No-wage-tax states get "the federal line is the whole story"; the five
+//        "sticky" states (CA, VA, NM, SC, NY) add a CPA-before-the-move caveat.
+//      Line 2 (cost of living, standard): a standard Mérida monthly budget,
+//        shown as a range — NOT scaled by their input and NOT a city they pick.
+//        The monthly-cost entry is still captured for Vito / downstream, but the
+//        displayed number is the standard Mexico budget (keeps the promise safe
+//        and the differentiated number the tax line).
+//
+//    The tax math reuses the engine above (federal FEIE stacking + state tax).
+// ---------------------------------------------------------------------------
+
+/** The five states that need a CPA's eyes before the move (spec). */
+const STICKY_STATES = new Set(['CA', 'VA', 'NM', 'SC', 'NY']);
+
+/** 'none' = no wage income tax; 'sticky' = CA/VA/NM/SC/NY; 'income' = ordinary income-tax state. */
+export type StateTaxKind = 'none' | 'income' | 'sticky';
+
+export interface Q3Input {
+  /** Two-letter state code from the dropdown, e.g. "TX". */
+  state: string;
+  /** Annual income before tax, USD. */
+  annualIncome: number;
+  /** Current monthly cost of living, USD (captured as data; not shown in Line 2). */
+  monthlyCost: number;
+}
+
+export interface Q3Result {
+  /** Normalised two-letter code, or '' when blank/unknown. */
+  state: string;
+  /** Display name, or null when the code is not a known state. */
+  stateName: string | null;
+  kind: StateTaxKind;
+  /** $X — annual federal tax the FEIE move would stop, rounded. */
+  federalSaved: number;
+  /** $Y — annual state income tax paid now, rounded. null for no-wage-tax states. */
+  stateTaxNow: number | null;
+  /** $Z range — standard Mérida monthly budget, rounded. */
+  meridaMonthlyLow: number;
+  meridaMonthlyHigh: number;
+}
+
+/** All states for the Q3 dropdown, name-sorted: { code, name }. Includes DC. */
+export const STATE_OPTIONS: ReadonlyArray<{ code: string; name: string }> = Object.entries(
+  STATE_TAX_2026,
+)
+  .map(([code, st]) => ({ code, name: st.name }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+/** Standard Mérida monthly budget as a ±spread range, rounded to the nearest $50. */
+export function meridaMonthlyRange(): { low: number; high: number } {
+  return {
+    low: roundTo(CONFIG.meridaMonthlyCost * (1 - CONFIG.rangeSpread), 50),
+    high: roundTo(CONFIG.meridaMonthlyCost * (1 + CONFIG.rangeSpread), 50),
+  };
+}
+
+export function calculateQ3(input: Q3Input): Q3Result {
+  const code = (input.state || '').trim().toUpperCase();
+  const st = STATE_TAX_2026[code];
+  const income = Math.max(0, input.annualIncome);
+
+  // No-wage-tax is derived from the data (empty brackets), so it stays correct
+  // if the tax tables change. An unknown code falls here too and hides $Y.
+  const noWageTax = !st || st.starts.length === 0;
+  const kind: StateTaxKind = noWageTax ? 'none' : STICKY_STATES.has(code) ? 'sticky' : 'income';
+
+  const federalSaved = Math.max(
+    0,
+    roundTo(federalTaxIfStaying(income) - federalTaxAbroad(income), CONFIG.roundLinesTo),
+  );
+  const stateTaxNow = noWageTax ? null : roundTo(stateTax(income, code), CONFIG.roundLinesTo);
+  const merida = meridaMonthlyRange();
+
+  return {
+    state: code,
+    stateName: st ? st.name : null,
+    kind,
+    federalSaved,
+    stateTaxNow,
+    meridaMonthlyLow: merida.low,
+    meridaMonthlyHigh: merida.high,
+  };
+}
+
+/** Every string on the Q3 screen, from the corrected application spec. */
+export const COPY_Q3 = {
+  question: 'Run your numbers. What does staying put actually cost you?',
+  stateLabel: 'Your current US state',
+  statePlaceholder: 'Select your state',
+  incomeLabel: 'Your annual income',
+  incomePlaceholder: 'roughly, e.g. 65,000',
+  costLabel: 'Your current monthly cost of living',
+  costPlaceholder: 'rent, food, all of it, e.g. 3,200',
+  button: 'Next →',
+
+  /** Line 1 — the personalised tax line, with its state variants. */
+  taxLine: (r: Pick<Q3Result, 'federalSaved' | 'stateTaxNow' | 'kind'>): string => {
+    const federal = `If you qualify, you'd stop paying roughly ${usd(r.federalSaved)} a year in federal income tax`;
+    if (r.kind === 'none') {
+      return `${federal}. Your state doesn't tax wages, so the federal line is the whole story.`;
+    }
+    let line = `${federal}, and about ${usd(r.stateTaxNow ?? 0)} a year your state takes now.`;
+    if (r.kind === 'sticky') line += " Your state needs a CPA's eyes before the move.";
+    return line;
+  },
+
+  /** Line 2 — the standard Mérida cost-of-living line, a range. */
+  costLine: (low: number, high: number): string =>
+    `The same monthly life runs roughly ${usd(low)}–${usd(high)} in a city like Mérida.`,
+
+  disclaimer: 'Estimate only, not tax, legal or financial advice.',
+} as const;
+
+/** Telegram reply text for the Q3 calculator, sent as a reply to the lead's alert. */
+export function formatTelegramQ3(firstName: string, input: Q3Input, r: Q3Result): string {
+  const lines = [
+    `📊 Calculator: ${firstName}`,
+    `State: ${r.stateName ?? (input.state || '(not given)')}`,
+    `Income: ${usd(input.annualIncome)}/yr`,
+    `Cost of living now: ${usd(input.monthlyCost)}/mo`,
+    `Federal tax saved (FEIE): ${usd(r.federalSaved)}/yr`,
+  ];
+  lines.push(
+    r.stateTaxNow !== null
+      ? `State tax now: ${usd(r.stateTaxNow)}/yr`
+      : 'State tax now: none (no-wage-tax state)',
+  );
+  if (r.kind === 'sticky') lines.push('⚠️ Sticky state — CPA before move');
+  return lines.join('\n');
+}
