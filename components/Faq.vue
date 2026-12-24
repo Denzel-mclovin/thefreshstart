@@ -149,6 +149,9 @@
                   <p>
                     {{ item.a }}
                   </p>
+                  <p v-if="item.s">
+                    {{ item.s }}
+                  </p>
                 </div>
               </li>
             </ul>
@@ -247,7 +250,8 @@ const questionData = [
   {
     id: 3,
     q: "What if I don't have a remote job yet?",
-    a: "That's common. Part of the work together is helping you find or negotiate a remote position if you don't already have one.",
+    a: "Then this isn't for you yet, and we'd rather tell you that straight. The program is built around people who already earn remotely, because the whole strategy depends on income that travels with you. What we don't do is promise to find you a job, and anyone who promises that is selling you something we can't deliver.",
+    s: "Most people who aren't ready today are ready in six months. The gap is usually one thing, the remote income. If that's you come back when you're fully remote.",
   },
   {
     id: 4,
