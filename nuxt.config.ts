@@ -61,6 +61,11 @@ export default defineNuxtConfig({
     tgChatId: process.env.TELEGRAM_CHAT_ID,
     tgWebhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET,
 
+    // Fresh Start calculator: JSON map of the six calc_* ActiveCampaign field
+    // ids. Optional — until it is set, the calculator still shows numbers and
+    // replies on Telegram; it just skips the ActiveCampaign write.
+    calcAcFieldIds: process.env.CALC_AC_FIELD_IDS,
+
     public: {
       supabaseKey: process.env.SUPABASE_KEY,
       zohoAppHost: process.env.ZOHO_APP_HOST,

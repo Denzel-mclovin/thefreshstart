@@ -249,7 +249,12 @@ model Lead {
   q6WorkIncome         String?
   q7FitStatement       String?
   breakdownRequestedAt DateTime?
-  qualifiedNotifiedAt  DateTime? 
+  qualifiedNotifiedAt  DateTime?
+
+  // Telegram threading for the Fresh Start calculator reply.
+  // Additive + nullable: existing code ignores them, so they are safe to revert.
+  telegramAlertMessageId Int?
+  telegramCalcMessageId  Int?
 
   // Sales status
   status LeadStatus @default(NEW)
